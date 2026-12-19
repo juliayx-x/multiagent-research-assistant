@@ -8,6 +8,8 @@ usage:
 import argparse
 import sys
 
+import anthropic
+
 from rag.answer import answer
 from rag.cite import cited_sources
 from rag.config import settings
@@ -35,7 +37,23 @@ def main() -> int:
         for n, hit in enumerate(hits, start=1):
             print(f"--- [{n}] {hit.document_title}, {hit.pages} (score {hit.score:.3f})\n{hit.text[:400]}...\n")
 
-    result = answer(args.question, hits, on_text=lambda t: print(t, end="", flush=True))
+    try:
+        result = answer(args.question, hits, on_text=lambda t: print(t, end="", flush=True))
+    except anthropic.AuthenticationError:
+        print("not signed in to the claude api. run `ant auth login` (or set ANTHROPIC_API_KEY in .env).")
+        return 1
+    except anthropic.RateLimitError:
+        print("rate limited by the claude api; wait a bit and try again.")
+        return 1
+    except anthropic.BadRequestError as exc:
+        if "credit balance" in str(exc):
+            print("your claude console organization has no api credits. add some under billing in the console.")
+        else:
+            print(f"claude api rejected the request: {exc}")
+        return 1
+    except anthropic.APIConnectionError:
+        print("could not reach the claude api; check your connection.")
+        return 1
     print()
 
     if result.refused:
