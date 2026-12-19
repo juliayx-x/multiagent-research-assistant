@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check
+.PHONY: up down reset logs psql redis check install test ingest ask
 
 up:
 	docker compose up -d --wait
@@ -22,3 +22,16 @@ redis:
 
 check:
 	./scripts/check_services.sh
+
+install:
+	uv sync
+
+test:
+	uv run pytest -q
+
+ingest:
+	uv run scripts/ingest.py
+
+# make ask q="what fault-tolerant methods are used?"
+ask:
+	uv run scripts/ask.py "$(q)"
