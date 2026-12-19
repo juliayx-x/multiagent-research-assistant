@@ -14,3 +14,61 @@ def split_sentences(text: str) -> list[str]:
         if paragraph:
             sentences.extend(s.strip() for s in _SENTENCE_END.split(paragraph) if s.strip())
     return sentences
+
+
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from rag.parse import Page
+
+TokenCounter = Callable[[str], int]
+
+
+@dataclass
+class Unit:
+    text: str
+    page: int
+    tokens: int
+
+
+@dataclass
+class Chunk:
+    index: int
+    text: str
+    page_start: int
+    page_end: int
+    token_count: int
+
+
+def to_units(pages: list[Page], count_tokens: TokenCounter) -> list[Unit]:
+    return [
+        Unit(text=s, page=p.number, tokens=count_tokens(s))
+        for p in pages
+        for s in split_sentences(p.text)
+    ]
+
+
+def _make_chunk(index: int, units: list[Unit]) -> Chunk:
+    return Chunk(
+        index=index,
+        text=" ".join(u.text for u in units),
+        page_start=units[0].page,
+        page_end=units[-1].page,
+        token_count=sum(u.tokens for u in units),
+    )
+
+
+def chunk_pages(pages: list[Page], count_tokens: TokenCounter, max_tokens: int = 500) -> list[Chunk]:
+    """greedily pack sentences into chunks of at most max_tokens."""
+    chunks: list[Chunk] = []
+    current: list[Unit] = []
+    size = 0
+    for unit in to_units(pages, count_tokens):
+        if current and size + unit.tokens > max_tokens:
+            chunks.append(_make_chunk(len(chunks), current))
+            current, size = [], 0
+        current.append(unit)
+        size += unit.tokens
+    if current:
+        chunks.append(_make_chunk(len(chunks), current))
+    return chunks
