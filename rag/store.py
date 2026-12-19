@@ -2,7 +2,10 @@
 
 from uuid import UUID
 
+import numpy as np
 import psycopg
+
+from rag.chunk import Chunk
 
 
 def get_or_create_user(conn: psycopg.Connection, email: str) -> UUID:
@@ -52,3 +55,24 @@ def set_document_status(
 def delete_document(conn: psycopg.Connection, document_id: UUID) -> None:
     """used to re-ingest a document that failed; chunks go with it (on delete cascade)."""
     conn.execute("DELETE FROM documents WHERE id = %s", (document_id,))
+
+
+def insert_chunks(
+    conn: psycopg.Connection,
+    document_id: UUID,
+    user_id: UUID,
+    chunks: list[Chunk],
+    embeddings: np.ndarray,
+) -> None:
+    with conn.cursor() as cur:
+        cur.executemany(
+            """
+            INSERT INTO chunks
+                (document_id, user_id, chunk_index, page_start, page_end, text, token_count, embedding)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            """,
+            [
+                (document_id, user_id, c.index, c.page_start, c.page_end, c.text, c.token_count, emb)
+                for c, emb in zip(chunks, embeddings, strict=True)
+            ],
+        )
