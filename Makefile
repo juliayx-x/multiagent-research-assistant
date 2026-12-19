@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis
+.PHONY: up down reset logs psql redis check
 
 up:
 	docker compose up -d --wait
@@ -19,3 +19,6 @@ psql:
 
 redis:
 	docker compose exec redis redis-cli
+
+check:
+	./scripts/check_services.sh
