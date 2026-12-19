@@ -1,0 +1,49 @@
+"""settings loaded from .env (see .env.example)."""
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+
+load_dotenv(ROOT / ".env")
+
+# an empty ANTHROPIC_API_KEY would shadow an `ant auth login` sign-in,
+# so drop empty credential vars and let the sdk find the profile.
+for _var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+    if os.environ.get(_var, None) == "":
+        del os.environ[_var]
+
+
+@dataclass(frozen=True)
+class Settings:
+    database_url: str
+    llm_model: str
+    llm_effort: str
+    embedding_model: str
+    embedding_dim: int
+    chunk_tokens: int
+    chunk_overlap: int
+    top_k: int
+    dev_user_email: str
+    docs_dir: Path
+
+
+def load() -> Settings:
+    return Settings(
+        database_url=os.getenv("DATABASE_URL", "postgresql://rag:rag_local_pw@localhost:5432/rag"),
+        llm_model=os.getenv("LLM_MODEL", "claude-opus-5-5"),
+        llm_effort=os.getenv("LLM_EFFORT", "medium"),
+        embedding_model=os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3"),
+        embedding_dim=int(os.getenv("EMBEDDING_DIM", "1024")),
+        chunk_tokens=int(os.getenv("CHUNK_TOKENS", "500")),
+        chunk_overlap=int(os.getenv("CHUNK_OVERLAP", "50")),
+        top_k=int(os.getenv("TOP_K", "5")),
+        dev_user_email=os.getenv("DEV_USER_EMAIL", "dev@local"),
+        docs_dir=ROOT / os.getenv("DOCS_DIR", "data/docs"),
+    )
+
+
+settings = load()
