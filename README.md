@@ -25,3 +25,26 @@ React + TS  ──SSE──▶  Go gateway  ──▶  FastAPI agent service ─
 | `eval/` | eval set and scripts |
 | `db/init/` | schema, applied on first postgres start |
 | `docs/` | decisions and scope |
+
+## local setup
+
+Needs Docker Desktop.
+
+```bash
+cp .env.example .env    # then add your ANTHROPIC_API_KEY
+make up                 # postgres + pgvector, redis, azurite
+make check              # confirms pgvector, schema, redis, blob
+```
+
+Other commands: `make psql`, `make redis`, `make logs`, `make down`, `make reset` (wipes local data and re-applies the schema).
+
+## roadmap
+
+- [x] phase 0: repo, local services, schema
+- [ ] phase 1: minimal rag script
+- [ ] phase 2: eval harness + baseline
+- [ ] phase 3: fastapi + react streaming ui + ingestion worker
+- [ ] phase 4: go gateway
+- [ ] phase 5: agent loop
+- [ ] phase 6: hybrid search + fine-tuned reranker
+- [ ] phase 7: deploy to azure
