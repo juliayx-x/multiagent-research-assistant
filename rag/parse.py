@@ -1,0 +1,32 @@
+"""pdf -> list of pages, keeping page numbers for citations."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import pymupdf
+
+
+@dataclass
+class Page:
+    number: int  # 1-indexed
+    text: str
+
+
+@dataclass
+class ParsedDoc:
+    path: Path
+    title: str
+    pages: list[Page]
+
+    @property
+    def page_count(self) -> int:
+        return len(self.pages)
+
+
+def parse_pdf(path: Path) -> ParsedDoc:
+    pages: list[Page] = []
+    with pymupdf.open(path) as doc:
+        title = (doc.metadata or {}).get("title") or path.stem
+        for i, page in enumerate(doc, start=1):
+            pages.append(Page(number=i, text=page.get_text("text")))
+    return ParsedDoc(path=path, title=title.strip(), pages=pages)
