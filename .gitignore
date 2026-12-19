@@ -1,0 +1,40 @@
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# node
+node_modules/
+dist/
+build/
+.vite/
+
+# go
+gateway/bin/
+*.test
+*.out
+
+# ml artifacts
+ml/checkpoints/
+ml/runs/
+*.pt
+*.safetensors
+wandb/
+
+# data (source pdfs stay local)
+data/docs/*
+!data/docs/.gitkeep
+
+# os / editor
+.DS_Store
+.idea/
