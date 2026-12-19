@@ -38,12 +38,31 @@ class Chunk:
     token_count: int
 
 
-def to_units(pages: list[Page], count_tokens: TokenCounter) -> list[Unit]:
-    return [
-        Unit(text=s, page=p.number, tokens=count_tokens(s))
-        for p in pages
-        for s in split_sentences(p.text)
-    ]
+def _split_long(text: str, count_tokens: TokenCounter, max_tokens: int) -> list[str]:
+    """break a run-on "sentence" (tables, equations, reference lists) into word windows."""
+    pieces: list[str] = []
+    words: list[str] = []
+    for word in text.split():
+        if words and count_tokens(" ".join(words + [word])) > max_tokens:
+            pieces.append(" ".join(words))
+            words = []
+        words.append(word)
+    if words:
+        pieces.append(" ".join(words))
+    return pieces
+
+
+def to_units(pages: list[Page], count_tokens: TokenCounter, max_tokens: int) -> list[Unit]:
+    units: list[Unit] = []
+    for page in pages:
+        for sentence in split_sentences(page.text):
+            tokens = count_tokens(sentence)
+            if tokens <= max_tokens:
+                units.append(Unit(text=sentence, page=page.number, tokens=tokens))
+                continue
+            for piece in _split_long(sentence, count_tokens, max_tokens):
+                units.append(Unit(text=piece, page=page.number, tokens=count_tokens(piece)))
+    return units
 
 
 def _make_chunk(index: int, units: list[Unit]) -> Chunk:
@@ -75,7 +94,7 @@ def chunk_pages(
     chunks: list[Chunk] = []
     current: list[Unit] = []
     size = 0
-    for unit in to_units(pages, count_tokens):
+    for unit in to_units(pages, count_tokens, max_tokens):
         if current and size + unit.tokens > max_tokens:
             chunks.append(_make_chunk(len(chunks), current))
             current = _tail(current, overlap)
