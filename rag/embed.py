@@ -21,7 +21,7 @@ def _device() -> str:
 def model() -> SentenceTransformer:
     m = SentenceTransformer(settings.embedding_model, device=_device())
     m.max_seq_length = 1024  # chunks are ~500 tokens; no need for bge-m3's 8k window
-    dim = m.get_sentence_embedding_dimension()
+    dim = m.get_embedding_dimension()
     if dim != settings.embedding_dim:
         raise ValueError(
             f"{settings.embedding_model} gives {dim}-dim vectors but EMBEDDING_DIM={settings.embedding_dim}; "
