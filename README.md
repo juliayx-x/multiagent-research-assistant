@@ -28,20 +28,43 @@ React + TS  ──SSE──▶  Go gateway  ──▶  FastAPI agent service ─
 
 ## local setup
 
-Needs Docker Desktop.
+Needs Docker Desktop, [uv](https://docs.astral.sh/uv/) and Anthropic's `ant` CLI.
 
 ```bash
-cp .env.example .env    # then add your ANTHROPIC_API_KEY
+cp .env.example .env    # defaults work locally
+ant auth login          # sign in to the claude console; no api key needed
 make up                 # postgres + pgvector, redis, azurite
 make check              # confirms pgvector, schema, redis, blob
+make install            # python deps (first run also downloads the ~2 GB embedding model)
 ```
+
+## phase 1: ask questions in the terminal
+
+```bash
+cp ~/papers/*.pdf data/docs/     # or: uv run scripts/download_docs.py --page <url>
+make ingest                      # parse -> chunk -> embed -> postgres
+make ask q="what fault-tolerant control methods are used?"
+uv run scripts/ask.py --show-chunks "..."   # also show what retrieval found
+make test
+```
+
+How it works (`rag/`):
+
+| step | file | what |
+|---|---|---|
+| parse | `parse.py` | pymupdf text blocks per page, hyphenation and line wraps undone |
+| chunk | `chunk.py` | sentences packed into ~500-token chunks, 50-token overlap, page range kept |
+| embed | `embed.py` | `BAAI/bge-m3`, normalized 1024-dim vectors, runs locally (mps/cuda/cpu) |
+| store | `store.py`, `ingest.py` | documents + chunks in postgres; re-runs skip finished files |
+| retrieve | `retrieve.py` | cosine top-k with pgvector, always filtered by user |
+| answer | `prompt.py`, `answer.py`, `cite.py` | numbered sources in, `[n]` citations out, streamed; the app maps `[n]` to title and pages |
 
 Other commands: `make psql`, `make redis`, `make logs`, `make down`, `make reset` (wipes local data and re-applies the schema).
 
 ## roadmap
 
 - [x] phase 0: repo, local services, schema
-- [ ] phase 1: minimal rag script
+- [x] phase 1: minimal rag script
 - [ ] phase 2: eval harness + baseline
 - [ ] phase 3: fastapi + react streaming ui + ingestion worker
 - [ ] phase 4: go gateway
