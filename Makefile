@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check install test ingest ask
+.PHONY: up down reset logs psql redis check install test ingest ask llm
 
 up:
 	docker compose up -d --wait
@@ -35,3 +35,7 @@ ingest:
 # make ask q="what fault-tolerant methods are used?"
 ask:
 	uv run scripts/ask.py "$(q)"
+
+# download the local model for LLM_BACKEND=ollama (about 5 GB, once)
+llm:
+	ollama pull $${OLLAMA_MODEL:-qwen3:8b}
