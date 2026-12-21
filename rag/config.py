@@ -20,6 +20,9 @@ for _var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
 @dataclass(frozen=True)
 class Settings:
     database_url: str
+    llm_backend: str  # "ollama" (local, free) or "anthropic" (claude api)
+    ollama_model: str
+    ollama_host: str
     llm_model: str
     llm_effort: str
     embedding_model: str
@@ -34,6 +37,9 @@ class Settings:
 def load() -> Settings:
     return Settings(
         database_url=os.getenv("DATABASE_URL", "postgresql://rag:rag_local_pw@localhost:5432/rag"),
+        llm_backend=os.getenv("LLM_BACKEND", "ollama").lower(),
+        ollama_model=os.getenv("OLLAMA_MODEL", "qwen3:8b"),
+        ollama_host=os.getenv("OLLAMA_HOST", "http://localhost:11434"),
         llm_model=os.getenv("LLM_MODEL", "claude-opus-5-5"),
         llm_effort=os.getenv("LLM_EFFORT", "medium"),
         embedding_model=os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3"),
