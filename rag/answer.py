@@ -1,10 +1,11 @@
-"""asks claude to answer from the retrieved chunks, streaming text as it arrives."""
+"""asks an llm (local ollama or claude) to answer from the retrieved chunks, streaming text."""
 
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
 
 import anthropic
+import ollama
 
 from rag.config import settings
 from rag.prompt import SYSTEM, build_user_message
@@ -25,6 +26,41 @@ class Answer:
 
 
 OnText = Callable[[str], None]
+
+
+@lru_cache(maxsize=1)
+def ollama_client() -> ollama.Client:
+    return ollama.Client(host=settings.ollama_host)
+
+
+def _answer_ollama(question: str, hits: list[Hit], on_text: OnText) -> Answer:
+    """local model through ollama: free, offline, weaker than claude."""
+    parts: list[str] = []
+    final = None
+    for chunk in ollama_client().chat(
+        model=settings.ollama_model,
+        messages=[
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": build_user_message(question, hits)},
+        ],
+        stream=True,
+        think=False,  # qwen3 and similar models would otherwise stream long reasoning first
+        options={"num_ctx": 16384},  # ollama's default window is too small for 5 chunks + prompt
+    ):
+        text = chunk.message.content or ""
+        if text:
+            parts.append(text)
+            on_text(text)
+        if chunk.done:
+            final = chunk
+
+    return Answer(
+        text="".join(parts),
+        model=f"ollama/{settings.ollama_model}",
+        stop_reason=final.done_reason if final else None,
+        input_tokens=(final.prompt_eval_count or 0) if final else 0,
+        output_tokens=(final.eval_count or 0) if final else 0,
+    )
 
 
 @lru_cache(maxsize=1)
@@ -62,4 +98,6 @@ def answer(question: str, hits: list[Hit], on_text: OnText = lambda _: None) -> 
     """streams an answer from the backend picked by LLM_BACKEND."""
     if settings.llm_backend == "anthropic":
         return _answer_anthropic(question, hits, on_text)
+    if settings.llm_backend == "ollama":
+        return _answer_ollama(question, hits, on_text)
     raise ValueError(f"unknown LLM_BACKEND {settings.llm_backend!r}; use 'ollama' or 'anthropic'")
