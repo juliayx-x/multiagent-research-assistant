@@ -4,7 +4,8 @@ Short log of choices and why. Revisit any of these if the evals say so.
 
 | area | choice | why |
 |---|---|---|
-| llm | Claude Opus 5.5 (`claude-opus-5-5`) via API, effort `medium`, tool calling | strong tool use for the agent loop; swap via `LLM_MODEL` and `LLM_EFFORT` |
+| llm (default) | local `qwen3:8b` through ollama (`LLM_BACKEND=ollama`) | free and offline for day-to-day development; fits in 16 GB next to bge-m3 |
+| llm (best results) | Claude Opus 5.5 (`LLM_BACKEND=anthropic`), effort `medium` | much better answers, citations and tool use; use for final eval numbers. swap via `LLM_MODEL` and `LLM_EFFORT` |
 | embeddings | `BAAI/bge-m3` (1024 dim), run locally | free, strong, and a PyTorch model you can fine-tune later |
 | reranker base | `BAAI/bge-reranker-base` | small cross-encoder, practical to fine-tune |
 | vector store | postgres + pgvector (hnsw, cosine) | one database for relational + vector + full-text; no second db |
