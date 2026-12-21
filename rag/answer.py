@@ -24,14 +24,17 @@ class Answer:
         return self.stop_reason == "refusal"
 
 
+OnText = Callable[[str], None]
+
+
 @lru_cache(maxsize=1)
-def client() -> anthropic.Anthropic:
+def anthropic_client() -> anthropic.Anthropic:
     # no key needed: uses ANTHROPIC_API_KEY if set, else the `ant auth login` profile
     return anthropic.Anthropic()
 
 
-def answer(question: str, hits: list[Hit], on_text: Callable[[str], None] = lambda _: None) -> Answer:
-    with client().beta.messages.stream(
+def _answer_anthropic(question: str, hits: list[Hit], on_text: OnText) -> Answer:
+    with anthropic_client().beta.messages.stream(
         model=settings.llm_model,
         max_tokens=16000,
         system=SYSTEM,
@@ -53,3 +56,10 @@ def answer(question: str, hits: list[Hit], on_text: Callable[[str], None] = lamb
         input_tokens=message.usage.input_tokens,
         output_tokens=message.usage.output_tokens,
     )
+
+
+def answer(question: str, hits: list[Hit], on_text: OnText = lambda _: None) -> Answer:
+    """streams an answer from the backend picked by LLM_BACKEND."""
+    if settings.llm_backend == "anthropic":
+        return _answer_anthropic(question, hits, on_text)
+    raise ValueError(f"unknown LLM_BACKEND {settings.llm_backend!r}; use 'ollama' or 'anthropic'")
