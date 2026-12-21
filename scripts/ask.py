@@ -9,6 +9,7 @@ import argparse
 import sys
 
 import anthropic
+import ollama
 
 from rag.answer import answer
 from rag.cite import cited_sources
@@ -47,12 +48,24 @@ def main() -> int:
         return 1
     except anthropic.BadRequestError as exc:
         if "credit balance" in str(exc):
-            print("your claude console organization has no api credits. add some under billing in the console.")
+            print(
+                "your claude console organization has no api credits. add some under billing in the console,\n"
+                "or use the free local model: set LLM_BACKEND=ollama in .env."
+            )
         else:
             print(f"claude api rejected the request: {exc}")
         return 1
     except anthropic.APIConnectionError:
         print("could not reach the claude api; check your connection.")
+        return 1
+    except ollama.ResponseError as exc:
+        if exc.status_code == 404:
+            print(f"ollama doesn't have {settings.ollama_model} yet. run: ollama pull {settings.ollama_model}")
+        else:
+            print(f"ollama error: {exc.error}")
+        return 1
+    except ConnectionError:
+        print(f"ollama isn't running at {settings.ollama_host}. open the ollama app or run `ollama serve`.")
         return 1
     print()
 
