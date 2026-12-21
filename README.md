@@ -28,15 +28,19 @@ React + TS  ──SSE──▶  Go gateway  ──▶  FastAPI agent service ─
 
 ## local setup
 
-Needs Docker Desktop, [uv](https://docs.astral.sh/uv/) and Anthropic's `ant` CLI.
+Needs Docker Desktop, [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com).
 
 ```bash
 cp .env.example .env    # defaults work locally
-ant auth login          # sign in to the claude console; no api key needed
+make llm                # pull the free local model (qwen3:8b, ~5 GB)
 make up                 # postgres + pgvector, redis, azurite
 make check              # confirms pgvector, schema, redis, blob
 make install            # python deps (first run also downloads the ~2 GB embedding model)
 ```
+
+### llm backend
+
+Answers come from a local model by default, so nothing costs money. To use Claude instead (better answers; needs API credits), set `LLM_BACKEND=anthropic` in `.env` and sign in once with Anthropic's CLI: `ant auth login` (no api key needed).
 
 ## phase 1: ask questions in the terminal
 
@@ -57,7 +61,7 @@ How it works (`rag/`):
 | embed | `embed.py` | `BAAI/bge-m3`, normalized 1024-dim vectors, runs locally (mps/cuda/cpu) |
 | store | `store.py`, `ingest.py` | documents + chunks in postgres; re-runs skip finished files |
 | retrieve | `retrieve.py` | cosine top-k with pgvector, always filtered by user |
-| answer | `prompt.py`, `answer.py`, `cite.py` | numbered sources in, `[n]` citations out, streamed; the app maps `[n]` to title and pages |
+| answer | `prompt.py`, `answer.py`, `cite.py` | numbered sources in, `[n]` citations out, streamed from ollama or claude; the app maps `[n]` to title and pages |
 
 Other commands: `make psql`, `make redis`, `make logs`, `make down`, `make reset` (wipes local data and re-applies the schema).
 
