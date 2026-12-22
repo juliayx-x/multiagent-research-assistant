@@ -22,6 +22,7 @@ class Trace:
         try:
             self._cm = connect()
             self._conn = self._cm.__enter__()
+            self._conn.execute("SET lock_timeout = '3s'")  # never hang answering because of tracing
             self.run_id = self._conn.execute(
                 "INSERT INTO runs (user_id, question) VALUES (%s, %s) RETURNING id", (user_id, question)
             ).fetchone()[0]

@@ -30,6 +30,7 @@ def main() -> int:
 
     with connect() as conn:
         user_id = get_or_create_user(conn, settings.dev_user_email)
+        conn.commit()  # the trace's own connection needs to see the user row
         trace = Trace(user_id, args.question, tag="ask")
         t0 = time.perf_counter()
         hits = search(conn, user_id, args.question, k=args.k)
