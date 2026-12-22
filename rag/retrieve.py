@@ -16,6 +16,12 @@ class Hit:
     page_end: int
     text: str
     score: float  # cosine similarity, 1.0 = identical
+    source: str = ""  # documents.blob_path, e.g. data/docs/<ntrs id>.pdf
+
+    @property
+    def doc_id(self) -> str:
+        """the file name without .pdf; for ntrs documents this is the ntrs id."""
+        return self.source.rsplit("/", 1)[-1].removesuffix(".pdf")
 
     @property
     def pages(self) -> str:
@@ -29,7 +35,7 @@ def search(conn: psycopg.Connection, user_id: UUID, query: str, k: int = 5) -> l
     rows = conn.execute(
         """
         SELECT c.id, d.title, c.page_start, c.page_end, c.text,
-               1 - (c.embedding <=> %(v)s) AS score
+               1 - (c.embedding <=> %(v)s) AS score, d.blob_path
         FROM chunks c
         JOIN documents d ON d.id = c.document_id
         WHERE c.user_id = %(u)s AND d.status = 'ready'   -- never search another user's documents
