@@ -43,6 +43,19 @@ def insert_document(
     return row[0]
 
 
+def insert_pending_document(
+    conn: psycopg.Connection, document_id: UUID, user_id: UUID, title: str, blob_path: str
+) -> None:
+    """a fresh upload: the worker fills in pages and chunks later."""
+    conn.execute(
+        """
+        INSERT INTO documents (id, user_id, title, blob_path, mime_type, status)
+        VALUES (%s, %s, %s, %s, 'application/pdf', 'pending')
+        """,
+        (document_id, user_id, title, blob_path),
+    )
+
+
 def set_document_status(
     conn: psycopg.Connection, document_id: UUID, status: str, error: str | None = None
 ) -> None:
