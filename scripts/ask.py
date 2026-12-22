@@ -7,6 +7,7 @@ usage:
 
 import argparse
 import sys
+import time
 
 import anthropic
 import ollama
@@ -17,6 +18,7 @@ from rag.config import settings
 from rag.db import connect
 from rag.retrieve import search
 from rag.store import get_or_create_user
+from rag.trace import Trace
 
 
 def main() -> int:
@@ -28,9 +30,13 @@ def main() -> int:
 
     with connect() as conn:
         user_id = get_or_create_user(conn, settings.dev_user_email)
+        trace = Trace(user_id, args.question, tag="ask")
+        t0 = time.perf_counter()
         hits = search(conn, user_id, args.question, k=args.k)
+        trace.step("retriever", {"k": args.k}, {"chunk_ids": [str(h.chunk_id) for h in hits]}, round((time.perf_counter() - t0) * 1000))
 
     if not hits:
+        trace.finish("failed")
         print("no documents ingested yet. run scripts/ingest.py first.")
         return 1
 
@@ -38,6 +44,15 @@ def main() -> int:
         for n, hit in enumerate(hits, start=1):
             print(f"--- [{n}] {hit.document_title}, {hit.pages} (score {hit.score:.3f})\n{hit.text[:400]}...\n")
 
+    t0 = time.perf_counter()
+    try:
+        return run(args, hits, trace, t0)
+    finally:
+        if not trace.finished:  # an error path above
+            trace.finish("failed")
+
+
+def run(args, hits, trace: Trace, t0: float) -> int:
     try:
         result = answer(args.question, hits, on_text=lambda t: print(t, end="", flush=True))
     except anthropic.AuthenticationError:
@@ -69,11 +84,19 @@ def main() -> int:
         return 1
     print()
 
+    sources = cited_sources(result.text, hits)
+    trace.step(
+        "writer", {"model": result.model}, {"text": result.text, "refused": result.refused},
+        round((time.perf_counter() - t0) * 1000), result.input_tokens, result.output_tokens,
+    )
+    trace.finish(
+        "done", result.text, [h.chunk_id for _, h in sources], result.input_tokens + result.output_tokens
+    )
+
     if result.refused:
         print("\n(the model declined to answer this question)")
         return 1
 
-    sources = cited_sources(result.text, hits)
     if sources:
         print("\nSources:")
         for n, hit in sources:

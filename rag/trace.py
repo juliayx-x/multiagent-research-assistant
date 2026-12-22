@@ -16,6 +16,7 @@ class Trace:
         self.tag = tag
         self.run_id: UUID | None = None
         self._steps = 0
+        self.finished = False
         self._cm = None
         self._conn: psycopg.Connection | None = None
         try:
@@ -59,6 +60,7 @@ class Trace:
 
     def finish(self, status: str = "done", report: str | None = None, cited_chunk_ids: list[UUID] | None = None,
                total_tokens: int | None = None) -> None:
+        self.finished = True
         if self.active:
             try:
                 self._conn.execute(
