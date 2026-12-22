@@ -18,7 +18,7 @@ from rag.store import get_or_create_user
 def main(args: list[str]) -> int:
     paths = [Path(a) for a in args] or sorted(settings.docs_dir.glob("*.pdf"))
     if not paths:
-        print(f"no pdfs found in {settings.docs_dir}. add some, or run scripts/download_docs.py")
+        print(f"no pdfs found in {settings.docs_dir}. add some, or run `make docs`")
         return 1
 
     failures = 0
