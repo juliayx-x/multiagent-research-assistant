@@ -34,13 +34,23 @@ def clean_text(text: str) -> str:
     return "\n\n".join(p for p in paragraphs if p)
 
 
-def parse_pdf(path: Path) -> ParsedDoc:
+def _parse(doc: pymupdf.Document, path: Path) -> ParsedDoc:
+    title = (doc.metadata or {}).get("title") or path.stem
     pages: list[Page] = []
-    with pymupdf.open(path) as doc:
-        title = (doc.metadata or {}).get("title") or path.stem
-        for i, page in enumerate(doc, start=1):
-            # text blocks ~ paragraphs (stream order keeps two-column papers intact)
-            # type 0 is text, 1 is image
-            blocks = [b[4] for b in page.get_text("blocks") if b[6] == 0]
-            pages.append(Page(number=i, text=clean_text("\n\n".join(blocks))))
+    for i, page in enumerate(doc, start=1):
+        # text blocks ~ paragraphs (stream order keeps two-column papers intact)
+        # type 0 is text, 1 is image
+        blocks = [b[4] for b in page.get_text("blocks") if b[6] == 0]
+        pages.append(Page(number=i, text=clean_text("\n\n".join(blocks))))
     return ParsedDoc(path=path, title=title.strip(), pages=pages)
+
+
+def parse_pdf(path: Path) -> ParsedDoc:
+    with pymupdf.open(path) as doc:
+        return _parse(doc, path)
+
+
+def parse_pdf_bytes(data: bytes, name: str = "document.pdf") -> ParsedDoc:
+    """same as parse_pdf for a pdf held in memory (uploads); name is the fallback title."""
+    with pymupdf.open(stream=data, filetype="pdf") as doc:
+        return _parse(doc, Path(name))
