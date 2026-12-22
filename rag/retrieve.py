@@ -17,6 +17,7 @@ class Hit:
     text: str
     score: float  # cosine similarity, 1.0 = identical
     source: str = ""  # documents.blob_path, e.g. data/docs/<ntrs id>.pdf
+    document_id: UUID | None = None  # documents.id, for linking a citation to its document
 
     @property
     def doc_id(self) -> str:
@@ -35,7 +36,7 @@ def search(conn: psycopg.Connection, user_id: UUID, query: str, k: int = 5) -> l
     rows = conn.execute(
         """
         SELECT c.id, d.title, c.page_start, c.page_end, c.text,
-               1 - (c.embedding <=> %(v)s) AS score, d.blob_path
+               1 - (c.embedding <=> %(v)s) AS score, d.blob_path, d.id
         FROM chunks c
         JOIN documents d ON d.id = c.document_id
         WHERE c.user_id = %(u)s AND d.status = 'ready'   -- never search another user's documents
