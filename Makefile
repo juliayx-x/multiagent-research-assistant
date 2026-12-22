@@ -43,3 +43,7 @@ ask:
 # download the local model for LLM_BACKEND=ollama (about 5 GB, once)
 llm:
 	ollama pull $${OLLAMA_MODEL:-qwen3:8b}
+
+# draft eval questions with the local model, then split them into dev/test
+eval-gen:
+	uv run eval/generate.py
