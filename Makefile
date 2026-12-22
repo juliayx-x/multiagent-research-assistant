@@ -47,3 +47,6 @@ llm:
 # draft eval questions with the local model, then split them into dev/test
 eval-gen:
 	uv run eval/generate.py
+
+eval-split:
+	uv run eval/split.py
