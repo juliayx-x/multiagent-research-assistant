@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check
+.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-retrieval eval-compare
 
 up:
 	docker compose up -d --wait
@@ -22,3 +22,42 @@ redis:
 
 check:
 	./scripts/check_services.sh
+
+install:
+	uv sync
+
+test:
+	uv run pytest -q
+
+# download the nasa ntrs document set (30 pdfs) into data/docs/
+docs:
+	uv run scripts/download_ntrs.py
+
+ingest:
+	uv run scripts/ingest.py
+
+# make ask q="what fault-tolerant methods are used?"
+ask:
+	uv run scripts/ask.py "$(q)"
+
+# download the local model for LLM_BACKEND=ollama (about 5 GB, once)
+llm:
+	ollama pull $${OLLAMA_MODEL:-qwen3:8b}
+
+# draft eval questions with the local model, then split them into dev/test
+eval-gen:
+	uv run eval/generate.py
+
+eval-split:
+	uv run eval/split.py
+
+# full dev run: retrieval + answers + llm judge (about half an hour with the local model)
+eval:
+	uv run eval/run.py
+
+eval-retrieval:
+	uv run eval/run.py --retrieval-only --split dev
+	uv run eval/run.py --retrieval-only --split test
+
+eval-compare:
+	uv run eval/compare.py
