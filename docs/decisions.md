@@ -13,6 +13,8 @@ Short log of choices and why. Revisit any of these if the evals say so.
 | blob | azurite locally, azure blob in prod | same sdk both places |
 | pdf parsing | pymupdf | best text + page numbers; agpl, fine for a personal project |
 | auth (local) | `ant auth login`, no key in `.env` | sdk picks up the sign-in; leave `ANTHROPIC_API_KEY` empty |
+| document set | 30 nasa ntrs pdfs on uav flight control | public, stable api, rebuildable from `eval/ntrs_manifest.json` (see scope.md) |
+| eval questions | jsonl files in `eval/questions/`, not the `eval_questions` table | tracked in git and easy to review; the table stays unused for now |
 | postgres version | 17 | supported on azure database for postgresql flexible server |
 
 Changing the embedding model means changing `vector(1024)` in `db/init/004_chunks.sql` and re-embedding.
