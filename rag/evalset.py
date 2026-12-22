@@ -93,3 +93,57 @@ def load_questions(path: Path) -> list[Question]:
     if problems:
         raise ValueError("invalid questions:\n" + "\n".join(problems))
     return questions
+
+
+# --- picking chunks to write questions about ---
+
+MIN_CHUNK_TOKENS = 150
+_SKIP_HEAD = re.compile(
+    r"^\W*(\d+\.?\s*)?(references?|bibliography|acknowledge?ments?|acknowledgments?|table of contents|contents|"
+    r"list of (figures|tables)|nomenclature|acronyms?)\b",
+    re.IGNORECASE,
+)
+
+
+def is_skippable_chunk(text: str, token_count: int | None) -> str | None:
+    """why a chunk is a poor question source (references, toc, mostly symbols...), or None if fine."""
+    if (token_count or 0) < MIN_CHUNK_TOKENS:
+        return "short"
+    head = text[:120]
+    if _SKIP_HEAD.match(head.strip()):
+        return "front/back matter"
+    if len(re.findall(r"\.{4,}", text)) >= 3:
+        return "table of contents"
+    if len(re.findall(r"\b(19|20)\d{2}\b", text)) >= 8 and len(re.findall(r"\bet al\b|\bpp\.|\bvol\.", text, re.I)) >= 3:
+        return "references"
+    letters = sum(c.isalpha() for c in text)
+    if letters / max(len(text), 1) < 0.6:
+        return "mostly symbols or numbers"
+    return None
+
+
+def parse_generated(raw: str) -> dict | None:
+    """question/answer/quote from a model reply, or None."""
+    raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
+    match = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+    try:
+        obj = json.loads(match.group(0) if match else raw)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(obj, dict) or not all(isinstance(obj.get(k), str) and obj[k].strip() for k in ("question", "answer", "quote")):
+        return None
+    return {k: " ".join(obj[k].split()) for k in ("question", "answer", "quote")}
+
+
+def check_generated(gen: dict, chunk_text: str) -> str | None:
+    """reason to drop a generated question, or None if it passes the automatic checks."""
+    if not quote_in_text(gen["quote"], chunk_text):
+        return "quote not in chunk"
+    if len(gen["quote"].split()) > 30:
+        return "quote too long"
+    if not gen["question"].endswith("?"):
+        return "not a question"
+    phrase = has_banned_phrase(gen["question"])
+    if phrase:
+        return f"banned phrase: {phrase}"
+    return None
