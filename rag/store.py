@@ -52,6 +52,20 @@ def set_document_status(
     )
 
 
+def delete_chunks(conn: psycopg.Connection, document_id: UUID) -> None:
+    """so a retried ingest never doubles a document's chunks."""
+    conn.execute("DELETE FROM chunks WHERE document_id = %s", (document_id,))
+
+
+def set_page_count(conn: psycopg.Connection, document_id: UUID, page_count: int) -> None:
+    conn.execute("UPDATE documents SET page_count = %s WHERE id = %s", (page_count, document_id))
+
+
+def get_document_owner(conn: psycopg.Connection, document_id: UUID) -> UUID | None:
+    row = conn.execute("SELECT user_id FROM documents WHERE id = %s", (document_id,)).fetchone()
+    return row[0] if row else None
+
+
 def delete_document(conn: psycopg.Connection, document_id: UUID) -> None:
     """used to re-ingest a document that failed; chunks go with it (on delete cascade)."""
     conn.execute("DELETE FROM documents WHERE id = %s", (document_id,))
