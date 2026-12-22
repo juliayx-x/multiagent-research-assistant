@@ -147,3 +147,21 @@ def check_generated(gen: dict, chunk_text: str) -> str | None:
     if phrase:
         return f"banned phrase: {phrase}"
     return None
+
+
+def split_rows(rows: list[dict], seed: int = 7, dev_fraction: float = 0.6) -> tuple[list[dict], list[dict]]:
+    """splits by document so no document's questions appear in both sets;
+    unanswerable rows (no document) are dealt out alternately."""
+    import random
+
+    rng = random.Random(seed)
+    docs = sorted({r["doc"] for r in rows if r["answerable"]})
+    rng.shuffle(docs)
+    dev_docs = set(docs[: round(len(docs) * dev_fraction)])
+    dev = [r for r in rows if r["answerable"] and r["doc"] in dev_docs]
+    test = [r for r in rows if r["answerable"] and r["doc"] not in dev_docs]
+    unanswerable = sorted((r for r in rows if not r["answerable"]), key=lambda r: r["id"])
+    rng.shuffle(unanswerable)
+    for i, r in enumerate(unanswerable):
+        (dev if i % 2 == 0 else test).append(r)
+    return dev, test
