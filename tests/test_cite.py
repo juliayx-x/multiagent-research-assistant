@@ -27,3 +27,8 @@ def test_prompt_numbers_sources_from_one():
     assert 'n="1" title="a" pages="p. 1"' in msg
     assert 'n="2" title="b" pages="p. 4"' in msg
     assert msg.endswith("Question: why?")
+
+
+def test_hit_doc_id_from_source():
+    hit = Hit(uuid4(), "t", 1, 1, "x", 0.9, "data/docs/20180007770.pdf")
+    assert hit.doc_id == "20180007770"
