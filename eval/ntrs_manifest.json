@@ -1,0 +1,245 @@
+{
+  "query": "unmanned aerial vehicle flight control",
+  "docs": [
+    {
+      "id": "20180007770",
+      "title": "Feedback Control of Flight Speed to Reduce Unmanned Aerial System Noise",
+      "year": 2018,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20180007770/downloads/20180007770.pdf",
+      "pages": 10
+    },
+    {
+      "id": "20200002561",
+      "title": "Auralization of an Unmanned Aerial Vehicle Under Propeller Phase Control",
+      "year": 2018,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20200002561/downloads/20200002561.pdf",
+      "pages": 11
+    },
+    {
+      "id": "20100027532",
+      "title": "Hardware Implementation of COTS Avionics System on Unmanned Aerial Vehicle Platforms",
+      "year": 2010,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20100027532/downloads/20100027532.pdf",
+      "pages": 14
+    },
+    {
+      "id": "20190000886",
+      "title": "Tonal Noise Prediction of a Distributed Propulsion Unmanned Aerial Vehicle",
+      "year": 2018,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20190000886/downloads/20190000886.pdf",
+      "pages": 18
+    },
+    {
+      "id": "20230007262",
+      "title": "Vibration Anomaly Detection by Clustering in Unmanned Aerial Vehicles.",
+      "year": 2023,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20230007262/downloads/Aviation2023_vibration_Banerjee_v3.pdf",
+      "pages": 14
+    },
+    {
+      "id": "20200002566",
+      "title": "Initial Developments Toward an Active Noise Control System for Small Unmanned Aerial Systems",
+      "year": 2018,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20200002566/downloads/20200002566.pdf",
+      "pages": 12
+    },
+    {
+      "id": "20160010139",
+      "title": "Measured Noise from Small Unmanned Aerial Vehicles",
+      "year": 2016,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20160010139/downloads/20160010139.pdf",
+      "pages": 10
+    },
+    {
+      "id": "20060047627",
+      "title": "X-43A Flight Controls",
+      "year": 2006,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20060047627/downloads/20060047627.pdf",
+      "pages": 52
+    },
+    {
+      "id": "20170012497",
+      "title": "Prospective Architectures for Onboard vs Cloud-Based Decision Making for Unmanned Aerial Systems",
+      "year": 2017,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20170012497/downloads/20170012497.pdf",
+      "pages": 10
+    },
+    {
+      "id": "20170005466",
+      "title": "The Use of a Satellite Communications System for Command and Control of the National Aeronautics and Space Administration Surrogate Unmanned Aerial System Research Aircraft",
+      "year": 2017,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20170005466/downloads/20170005466.pdf",
+      "pages": 11
+    },
+    {
+      "id": "20160006499",
+      "title": "Reinforcement Learning with Autonomous Small Unmanned Aerial Vehicles in Cluttered Environments",
+      "year": 2015,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20160006499/downloads/20160006499.pdf",
+      "pages": 8
+    },
+    {
+      "id": "20060022136",
+      "title": "AirSTAR: A UAV Platform for Flight Dynamics and Control System Testing",
+      "year": 2006,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20060022136/downloads/20060022136.pdf",
+      "pages": 15
+    },
+    {
+      "id": "20060022552",
+      "title": "Simulation to Flight Test for a UAV Controls Testbed",
+      "year": 2006,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20060022552/downloads/20060022552.pdf",
+      "pages": 5
+    },
+    {
+      "id": "19950014114",
+      "title": "Photovoltaic electric power applied to Unmanned Aerial Vehicles (UAV)",
+      "year": 1994,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/19950014114/downloads/19950014114.pdf",
+      "pages": 12
+    },
+    {
+      "id": "20080014796",
+      "title": "NASA Dryden Status",
+      "year": 2008,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20080014796/downloads/20080014796.pdf",
+      "pages": 8
+    },
+    {
+      "id": "20160009120",
+      "title": "The First Government Sanctioned Delivery of Medical Supplies by Remotely Controlled Unmanned Aerial System (UAS)",
+      "year": 2016,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20160009120/downloads/20160009120.pdf",
+      "pages": 18
+    },
+    {
+      "id": "20050220693",
+      "title": "Autonomous Flying Controls Testbed",
+      "year": 2005,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20050220693/downloads/20050220693.pdf",
+      "pages": 10
+    },
+    {
+      "id": "20060052412",
+      "title": "NASA Dryden Status",
+      "year": 2006,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20060052412/downloads/20060052412.pdf",
+      "pages": 9
+    },
+    {
+      "id": "20180003961",
+      "title": "Multi-Operator Multi-UAV (MOMU) Control: Exploring the Influence of Sensor Tools and Playbook Task Delegation",
+      "year": 2018,
+      "type": "TECHNICAL_PUBLICATION",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20180003961/downloads/20180003961.pdf",
+      "pages": 29
+    },
+    {
+      "id": "20170009832",
+      "title": "UAV Trajectory Modeling Using Neural Networks",
+      "year": 2017,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20170009832/downloads/20170009832.pdf",
+      "pages": 10
+    },
+    {
+      "id": "20140010615",
+      "title": "SILHIL Replication of Electric Aircraft Powertrain Dynamics and Inner-Loop Control for V&V of System Health Management Routines",
+      "year": 2013,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20140010615/downloads/20140010615.pdf",
+      "pages": 12
+    },
+    {
+      "id": "20220018657",
+      "title": "MPATH (Measuring Performance for Autonomy Teaming with Humans) Ground Control Station: Design Approach and Initial Usability Results",
+      "year": 2023,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20220018657/downloads/AIAA%20SciTech%202023%20-%20Politowicz%20-%20MPATH%20GCS.pdf",
+      "pages": 14
+    },
+    {
+      "id": "20170000461",
+      "title": "Determining the Products of Inertia for Small Scale UAVs",
+      "year": 2017,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20170000461/downloads/20170000461.pdf",
+      "pages": 11
+    },
+    {
+      "id": "20080047696",
+      "title": "Ikhana: A NASA UAS Supporting Long Duration Earth Science Missions",
+      "year": 2007,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20080047696/downloads/20080047696.pdf",
+      "pages": 14
+    },
+    {
+      "id": "20120016700",
+      "title": "Expanding AirSTAR Capability for Flight Research in an Existing Avionics Design",
+      "year": 2012,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20120016700/downloads/20120016700.pdf",
+      "pages": 9
+    },
+    {
+      "id": "20070026136",
+      "title": "Ikhana: A NASA UAS Supporting Long Duration Earth Science Missions",
+      "year": 2007,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20070026136/downloads/20070026136.pdf",
+      "pages": 4
+    },
+    {
+      "id": "20220017483",
+      "title": "Vibration Anomaly Indicator in UAVs in presence of Wind",
+      "year": 2023,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20220017483/downloads/Aviation2023_vibration_Banerjee_abstract.pdf",
+      "pages": 7
+    },
+    {
+      "id": "20190002633",
+      "title": "Concept of Operations for Urban Air Mobility Command and Control Communications",
+      "year": 2019,
+      "type": "TECHNICAL_MEMORANDUM",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20190002633/downloads/20190002633.pdf",
+      "pages": 48
+    },
+    {
+      "id": "20070009831",
+      "title": "Wireless Command-and-Control of UAV-Based Imaging LANs",
+      "year": 2006,
+      "type": "TECHNICAL_MEMORANDUM",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20070009831/downloads/20070009831.pdf",
+      "pages": 18
+    },
+    {
+      "id": "20070021748",
+      "title": "A Turbine-powered UAV Controls Testbed",
+      "year": 2007,
+      "type": "CONFERENCE_PAPER",
+      "pdf_url": "https://ntrs.nasa.gov/api/citations/20070021748/downloads/20070021748.pdf",
+      "pages": 8
+    }
+  ]
+}
