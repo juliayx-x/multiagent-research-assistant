@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check install test docs ingest ask llm
+.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-retrieval eval-compare
 
 up:
 	docker compose up -d --wait
@@ -50,3 +50,14 @@ eval-gen:
 
 eval-split:
 	uv run eval/split.py
+
+# full dev run: retrieval + answers + llm judge (about half an hour with the local model)
+eval:
+	uv run eval/run.py
+
+eval-retrieval:
+	uv run eval/run.py --retrieval-only --split dev
+	uv run eval/run.py --retrieval-only --split test
+
+eval-compare:
+	uv run eval/compare.py
