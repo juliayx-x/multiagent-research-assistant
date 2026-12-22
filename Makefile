@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-retrieval eval-compare
+.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-retrieval eval-compare api worker web web-test
 
 up:
 	docker compose up -d --wait
@@ -61,3 +61,16 @@ eval-retrieval:
 
 eval-compare:
 	uv run eval/compare.py
+
+# phase 3 app: run each in its own terminal, then open http://localhost:5173
+api:
+	uv run uvicorn agent.app:app --port 8000
+
+worker:
+	uv run python -m worker.main
+
+web:
+	cd web && pnpm install --silent && pnpm dev
+
+web-test:
+	cd web && pnpm install --silent && pnpm test
