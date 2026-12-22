@@ -81,3 +81,18 @@ make eval-compare     # table of every run in eval/results/
 | test | 0.88 | 1.00 | 1.00 | 1.00 | 0.93 | 1.00 |
 
 Full dev run (44 answerable, 7 unanswerable): correct 0.86, citations valid 0.93, cites a gold chunk 0.77, false refusals 0.07, declines unanswerable 1.00 (7/7), latency p50 13.4 s / p95 16.2 s, 2580 tokens in / 34 out on average. Test split only for final numbers.
+
+## phase 3: the app
+
+A web UI over the same pipeline: upload PDFs, watch them get processed, ask questions and see the answer stream in with clickable citations. Needs pnpm and Node for the web app.
+
+```bash
+make up        # postgres, redis, azurite (and have ollama running)
+make api       # agent api on :8000
+make worker    # ingestion worker (own terminal)
+make web       # vite dev server on :5173 (own terminal)
+```
+
+Open http://localhost:5173. Uploads go to azurite, a redis job tells the worker to parse, chunk and embed the file, and the document turns `ready` in the sidebar. Questions stream back as server-sent events. Until the phase 4 gateway exists, the web dev server proxies `/api` to the agent and the agent trusts an `X-User-Email` header (defaulting to `DEV_USER_EMAIL`).
+
+Details: [agent/README.md](agent/README.md) (endpoints and events), [worker/README.md](worker/README.md), [web/README.md](web/README.md). Tests: `make test` (python) and `make web-test`.
