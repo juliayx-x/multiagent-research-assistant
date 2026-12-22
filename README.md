@@ -45,7 +45,7 @@ Answers come from a local model by default, so nothing costs money. To use Claud
 ## phase 1: ask questions in the terminal
 
 ```bash
-cp ~/papers/*.pdf data/docs/     # or: uv run scripts/download_docs.py --page <url>
+make docs                        # 30 NASA NTRS pdfs on UAV flight control (or cp your own pdfs to data/docs/)
 make ingest                      # parse -> chunk -> embed -> postgres
 make ask q="what fault-tolerant control methods are used?"
 uv run scripts/ask.py --show-chunks "..."   # also show what retrieval found
@@ -65,11 +65,28 @@ How it works (`rag/`):
 
 Other commands: `make psql`, `make redis`, `make logs`, `make down`, `make reset` (wipes local data and re-applies the schema).
 
+## phase 2: evaluation
+
+```bash
+make eval-retrieval   # hit@k, mrr on the dev and test questions (fast, no llm)
+make eval             # full dev run: answers + citation checks + llm judge (about 15 min locally)
+make eval-compare     # table of every run in eval/results/
+```
+
+82 questions over the 30 NTRS documents (dev: 44 answerable + 7 unanswerable, test: 25 + 6), split by document. Questions are model-generated and reviewed by a model, so spot-check them; details, the relevance rule and caveats are in [eval/README.md](eval/README.md). Baseline = plain cosine top-5 with local qwen3:8b (the judge is the same model):
+
+| split | hit@1 | hit@3 | hit@5 | hit@10 | mrr@10 | doc hit@5 |
+|---|---|---|---|---|---|---|
+| dev | 0.64 | 0.82 | 0.84 | 0.95 | 0.74 | 0.91 |
+| test | 0.88 | 1.00 | 1.00 | 1.00 | 0.93 | 1.00 |
+
+Full dev run (44 answerable, 7 unanswerable): correct 0.86, citations valid 0.93, cites a gold chunk 0.77, false refusals 0.07, declines unanswerable 1.00 (7/7), latency p50 13.4 s / p95 16.2 s, 2580 tokens in / 34 out on average. Test split only for final numbers.
+
 ## roadmap
 
 - [x] phase 0: repo, local services, schema
 - [x] phase 1: minimal rag script
-- [ ] phase 2: eval harness + baseline
+- [x] phase 2: eval harness + baseline
 - [ ] phase 3: fastapi + react streaming ui + ingestion worker
 - [ ] phase 4: go gateway
 - [ ] phase 5: agent loop
