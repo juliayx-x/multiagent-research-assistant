@@ -50,3 +50,18 @@ def test_unknown_backend_is_rejected(monkeypatch):
     use_backend(monkeypatch, "gpt")
     with pytest.raises(ValueError, match="LLM_BACKEND"):
         answer_mod.answer("q", HITS)
+
+
+def test_stream_answer_yields_deltas_then_usage_matching_answer(monkeypatch):
+    use_backend(monkeypatch, "ollama")
+    monkeypatch.setattr(answer_mod, "ollama_client", lambda: FakeOllama())
+
+    items = list(answer_mod.stream_answer("how much?", HITS))
+    *deltas, usage = items
+    assert deltas == ["It cut error ", "by 45% [1]."]
+    assert isinstance(usage, answer_mod.Usage)
+
+    result = answer_mod.answer("how much?", HITS)
+    assert result.text == "".join(deltas)
+    assert (result.model, result.stop_reason) == (usage.model, usage.stop_reason)
+    assert (result.input_tokens, result.output_tokens) == (usage.input_tokens, usage.output_tokens)
