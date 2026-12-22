@@ -1,0 +1,289 @@
+{
+ "results": [
+  {
+   "copyright": {
+    "thirdPartyPermissionsProduced": false,
+    "disclosedToPublic": false,
+    "containsIndication": false,
+    "publisherPermissionOrRightsToDistribute": false,
+    "belongsToUsGov": false,
+    "determinationType": "PUBLIC_USE_PERMITTED",
+    "thirdPartyContentCondition": "NOT_SET",
+    "belongsToContractor": false,
+    "disclosedInvention": false,
+    "licenseType": "NO",
+    "submissionId": 20180007770,
+    "containsThirdPartyMaterial": false,
+    "belongsToPublisher": false,
+    "id": "aacfd874fbfc48c4b1656c5d6b4159bd",
+    "belongsToAuthors": false
+   },
+   "distributionDate": "2019-07-12T00:00:00.0000000+00:00",
+   "otherReportNumbers": [
+    "NF1676L-30502",
+    "Report Number: NF1676L-30502"
+   ],
+   "title": "Feedback Control of Flight Speed to Reduce Unmanned Aerial System Noise",
+   "stiType": "CONFERENCE_PAPER",
+   "distribution": "PUBLIC",
+   "submittedDate": "2018-11-19T12:19:22.2070000+00:00",
+   "stiTypeDetails": "Conference Paper",
+   "technicalReviewType": "TECHNICAL_REVIEW_TYPE_NONE",
+   "modified": "2025-08-31T18:39:21.7150190+00:00",
+   "id": 20180007770,
+   "created": "2018-11-19T12:19:22.2070000+00:00",
+   "onlyAbstract": false,
+   "sensitiveInformation": 2,
+   "isLessonsLearned": false,
+   "disseminated": "DOCUMENT_AND_METADATA",
+   "publications": [
+    {
+     "submissionId": 20180007770,
+     "id": "3e529f5060e44a7fbfd8419f1f48758b",
+     "publicationDate": "2018-06-25T00:00:00.0000000+00:00"
+    }
+   ],
+   "status": "CURATED",
+   "downloads": [
+    {
+     "draft": false,
+     "mimetype": "application/pdf",
+     "name": "20180007770.pdf",
+     "type": "STI",
+     "links": {
+      "original": "/api/citations/20180007770/downloads/20180007770.pdf",
+      "pdf": "/api/citations/20180007770/downloads/20180007770.pdf",
+      "fulltext": "/api/citations/20180007770/downloads/20180007770.txt"
+     }
+    }
+   ],
+   "downloadsAvailable": true,
+   "index": "submissions-2026-12-17-06-27"
+  },
+  {
+   "copyright": {
+    "thirdPartyPermissionsProduced": false,
+    "disclosedToPublic": false,
+    "patent": "US-Patent-7,962,252|NASA-Case-LAR-16736-1",
+    "containsIndication": false,
+    "publisherPermissionOrRightsToDistribute": false,
+    "belongsToUsGov": false,
+    "determinationType": "GOV_PUBLIC_USE_PERMITTED",
+    "thirdPartyContentCondition": "NOT_SET",
+    "belongsToContractor": false,
+    "disclosedInvention": false,
+    "submissionId": 20110013130,
+    "containsThirdPartyMaterial": false,
+    "patentApplication": "US-Patent-Appl-SN-11/422,984",
+    "belongsToPublisher": false,
+    "id": "4d540d60922e404588696994044cd9ef",
+    "belongsToAuthors": false
+   },
+   "distributionDate": "2019-08-26T18:46:09.9430000+00:00",
+   "otherReportNumbers": [
+    "Patent Number: US-Patent-7,962,252",
+    "Patent Number: NASA-Case-LAR-16736-1",
+    "Patent Application Number: US-Patent-Appl-SN-11/422,984"
+   ],
+   "title": "Self-Contained Avionics Sensing and Flight Control System for Small Unmanned Aerial Vehicle",
+   "stiType": "OTHER",
+   "distribution": "PUBLIC",
+   "submittedDate": "2013-08-25T07:41:00.0000000+00:00",
+   "stiTypeDetails": "Other - Patent",
+   "technicalReviewType": "TECHNICAL_REVIEW_TYPE_NONE",
+   "modified": "2025-08-31T18:39:21.7150190+00:00",
+   "id": 20110013130,
+   "created": "2013-08-25T07:41:00.0000000+00:00",
+   "onlyAbstract": false,
+   "sensitiveInformation": 2,
+   "isLessonsLearned": false,
+   "disseminated": "DOCUMENT_AND_METADATA",
+   "publications": [
+    {
+     "submissionId": 20110013130,
+     "id": "e137937f885e4451a263be2e295c33a1",
+     "publicationDate": "2011-06-14T00:00:00.0000000+00:00"
+    }
+   ],
+   "status": "CURATED",
+   "downloads": [
+    {
+     "draft": false,
+     "mimetype": "application/pdf",
+     "name": "20110013130.pdf",
+     "type": "STI",
+     "links": {
+      "original": "/api/citations/20110013130/downloads/20110013130.pdf",
+      "pdf": "/api/citations/20110013130/downloads/20110013130.pdf",
+      "fulltext": "/api/citations/20110013130/downloads/20110013130.txt"
+     }
+    }
+   ],
+   "downloadsAvailable": true,
+   "index": "submissions-2026-12-17-06-27"
+  },
+  {
+   "copyright": {
+    "thirdPartyPermissionsProduced": false,
+    "disclosedToPublic": false,
+    "containsIndication": false,
+    "publisherPermissionOrRightsToDistribute": false,
+    "belongsToUsGov": false,
+    "determinationType": "GOV_PUBLIC_USE_PERMITTED",
+    "thirdPartyContentCondition": "NOT_SET",
+    "belongsToContractor": false,
+    "disclosedInvention": false,
+    "licenseType": "NO",
+    "submissionId": 20205004236,
+    "containsThirdPartyMaterial": false,
+    "belongsToPublisher": false,
+    "id": "6f7a37ef6b5f43aab5653db17ed5611f",
+    "belongsToAuthors": false
+   },
+   "distributionDate": "2020-07-31T04:00:00.0000000+00:00",
+   "title": "Reducing The Noise Impact of Unmanned Aerial Vehicles by Flight Control System Augmentation",
+   "stiType": "THESIS_DISSERTATION",
+   "distribution": "PUBLIC",
+   "submittedDate": "2020-07-08T17:53:59.7922620+00:00",
+   "stiTypeDetails": "Thesis/Dissertation",
+   "technicalReviewType": "NASA_TECHNICAL_MANAGEMENT",
+   "modified": "2025-08-31T18:39:21.7150190+00:00",
+   "id": 20205004236,
+   "created": "2020-07-08T17:42:53.2476510+00:00",
+   "onlyAbstract": false,
+   "sensitiveInformation": 2,
+   "isLessonsLearned": false,
+   "disseminated": "DOCUMENT_AND_METADATA",
+   "publications": [
+    {
+     "submissionId": 20205004236,
+     "publisher": "Old Dominion University ",
+     "id": "077952f5201144b2bece7eaba640ff2e",
+     "publicationDate": "2019-08-01T04:00:00.0000000+00:00"
+    }
+   ],
+   "status": "CURATED",
+   "downloads": [
+    {
+     "draft": false,
+     "mimetype": "application/pdf",
+     "name": "20205004236.pdf",
+     "type": "STI",
+     "links": {
+      "original": "/api/citations/20205004236/downloads/20205004236.pdf",
+      "pdf": "/api/citations/20205004236/downloads/20205004236.pdf",
+      "fulltext": "/api/citations/20205004236/downloads/20205004236.pdf.txt"
+     }
+    }
+   ],
+   "downloadsAvailable": true,
+   "index": "submissions-2026-12-17-06-27"
+  },
+  {
+   "copyright": {
+    "thirdPartyPermissionsProduced": false,
+    "disclosedToPublic": false,
+    "containsIndication": false,
+    "publisherPermissionOrRightsToDistribute": false,
+    "belongsToUsGov": false,
+    "determinationType": "PUBLIC_USE_PERMITTED",
+    "thirdPartyContentCondition": "NOT_SET",
+    "belongsToContractor": false,
+    "disclosedInvention": false,
+    "submissionId": 20200002561,
+    "containsThirdPartyMaterial": false,
+    "belongsToPublisher": false,
+    "id": "ab73cd25286d44d5852413049584723b",
+    "belongsToAuthors": false
+   },
+   "distributionDate": "2020-05-07T10:44:49.0200000+00:00",
+   "otherReportNumbers": [
+    "NF1676L-29500",
+    "Report Number: NF1676L-29500"
+   ],
+   "title": "Auralization of an Unmanned Aerial Vehicle Under Propeller Phase Control",
+   "stiType": "CONFERENCE_PAPER",
+   "distribution": "NASA",
+   "submittedDate": "2020-04-17T16:16:26.5700000+00:00",
+   "stiTypeDetails": "Conference Paper",
+   "technicalReviewType": "TECHNICAL_REVIEW_TYPE_NONE",
+   "modified": "2025-08-31T18:39:21.7150190+00:00",
+   "id": 20200002561,
+   "created": "2020-04-17T16:16:26.5700000+00:00",
+   "onlyAbstract": false,
+   "sensitiveInformation": 2,
+   "isLessonsLearned": false,
+   "disseminated": "DOCUMENT_AND_METADATA",
+   "publications": [
+    {
+     "submissionId": 20200002561,
+     "id": "c4faca1b664146b1967f14748d7bc2ee",
+     "publicationDate": "2018-08-26T00:00:00.0000000+00:00"
+    }
+   ],
+   "status": "CURATED",
+   "downloads": [
+    {
+     "draft": false,
+     "mimetype": "application/pdf",
+     "name": "20200002561.pdf",
+     "type": "STI",
+     "links": {
+      "original": "/api/citations/20200002561/downloads/20200002561.pdf",
+      "pdf": "/api/citations/20200002561/downloads/20200002561.pdf",
+      "fulltext": "/api/citations/20200002561/downloads/20200002561.txt"
+     }
+    }
+   ],
+   "downloadsAvailable": true,
+   "index": "submissions-2026-12-17-06-27"
+  },
+  {
+   "copyright": {
+    "thirdPartyPermissionsProduced": false,
+    "disclosedToPublic": false,
+    "containsIndication": false,
+    "publisherPermissionOrRightsToDistribute": false,
+    "belongsToUsGov": false,
+    "determinationType": "PUBLIC_USE_PERMITTED",
+    "thirdPartyContentCondition": "NOT_SET",
+    "belongsToContractor": false,
+    "disclosedInvention": false,
+    "submissionId": 20100027532,
+    "containsThirdPartyMaterial": false,
+    "belongsToPublisher": false,
+    "id": "07253188e8fb46ea96d5744b8d167010",
+    "belongsToAuthors": false
+   },
+   "distributionDate": "2019-07-12T00:00:00.0000000+00:00",
+   "otherReportNumbers": [
+    "ARC-E-DAA-TN1468",
+    "Report Number: ARC-E-DAA-TN1468"
+   ],
+   "title": "Hardware Implementation of COTS Avionics System on Unmanned Aerial Vehicle Platforms",
+   "stiType": "CONFERENCE_PAPER",
+   "distribution": "PUBLIC",
+   "submittedDate": "2013-08-24T23:51:00.0000000+00:00",
+   "stiTypeDetails": "Conference Paper",
+   "technicalReviewType": "TECHNICAL_REVIEW_TYPE_NONE",
+   "modified": "2025-08-31T18:39:21.7150190+00:00",
+   "id": 20100027532,
+   "created": "2013-08-24T23:51:00.0000000+00:00",
+   "onlyAbstract": false,
+   "sensitiveInformation": 2,
+   "isLessonsLearned": false,
+   "disseminated": "DOCUMENT_AND_METADATA",
+   "publications": [
+    {
+     "submissionId": 20100027532,
+     "id": "869605c0ae8b43e4aa485951d503daf3",
+     "publicationDate": "2010-04-20T00:00:00.0000000+00:00"
+    }
+   ],
+   "status": "CURATED",
+   "downloads": [],
+   "downloadsAvailable": true,
+   "index": "submissions-2026-12-17-06-27"
+  }
+ ]
+}
