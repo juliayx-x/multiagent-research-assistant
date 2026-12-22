@@ -9,14 +9,16 @@ Options:
 - arxiv papers on one topic
 - one product's public documentation
 
-Chosen: Prof. Hugh Liu's group publications (UTIAS), https://www.utias.utoronto.ca/liu-publications-2/
-- flight control, UAVs, formation control, flexible aircraft; about 45 journal articles, 2003-2016
-- problem (checked 2026-12-19): the page's 45 pdf links are bare filenames and all return 404, so
-  `scripts/download_docs.py` can't fetch them. get the pdfs another way (author copies, arxiv,
-  your library's access to IEEE/AIAA) and drop them in `data/docs/`, or pick another set.
-- equations extract badly from pdfs; write eval questions about the prose, not formulas
+Chosen: NASA Technical Reports Server (https://ntrs.nasa.gov), topic "unmanned aerial vehicle flight control"
+- 30 pdfs: conference papers, technical memoranda and reports on UAV flight control, testbeds, noise and operations
+- fetched with `make docs` (`scripts/download_ntrs.py`, public search api, ~1 request per second, generic user agent)
+- filters: public distribution, a downloadable pdf (not abstract-only), type in conference paper / technical report / memorandum / publication / contractor report, not flagged as possibly copyrighted third-party material, ascii title (cheap english check), 4-60 pages, under 15 MB, extractable text
+- the exact set is listed in `eval/ntrs_manifest.json` (id, title, year, pdf url, pages); `uv run scripts/download_ntrs.py --from-manifest` rebuilds it
+- why: public and mostly us-government works, a stable api, and a topic with plenty of prose. the earlier UTIAS list had dead links
+- ingestion keeps the file name (`data/docs/<ntrs id>.pdf`) in `documents.blob_path`, which maps a chunk back to its ntrs id
+- equations extract badly from pdfs; eval questions are about the prose, not formulas
 
-Put the pdfs in `data/docs/` (git-ignored). Record the list and source urls here so the set can be rebuilt.
+Pdfs go in `data/docs/` (git-ignored).
 
 ## out of scope (for now)
 
