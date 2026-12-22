@@ -17,6 +17,14 @@ for _var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
         del os.environ[_var]
 
 
+# azurite's public, well-known dev account (same string as .env.example); not a secret
+AZURITE_CONNECTION_STRING = (
+    "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;"
+    "AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;"
+    "BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;"
+)
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: str
@@ -32,6 +40,10 @@ class Settings:
     top_k: int
     dev_user_email: str
     docs_dir: Path
+    redis_url: str
+    blob_connection_string: str
+    blob_container: str
+    max_upload_mb: int
 
 
 def load() -> Settings:
@@ -49,6 +61,10 @@ def load() -> Settings:
         top_k=int(os.getenv("TOP_K", "5")),
         dev_user_email=os.getenv("DEV_USER_EMAIL", "dev@local"),
         docs_dir=ROOT / os.getenv("DOCS_DIR", "data/docs"),
+        redis_url=os.getenv("REDIS_URL", "redis://localhost:6379/0"),
+        blob_connection_string=os.getenv("AZURE_STORAGE_CONNECTION_STRING", AZURITE_CONNECTION_STRING),
+        blob_container=os.getenv("BLOB_CONTAINER", "uploads"),
+        max_upload_mb=int(os.getenv("MAX_UPLOAD_MB", "25")),
     )
 
 
