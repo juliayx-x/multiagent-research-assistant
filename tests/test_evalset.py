@@ -49,3 +49,26 @@ def test_load_questions_reports_bad_rows_and_duplicates(tmp_path):
     path.write_text(json.dumps(row()) + "\n" + json.dumps(row()) + "\n" + json.dumps(row(id="q3", pages=[])) + "\n")
     with pytest.raises(ValueError, match="duplicate id"):
         load_questions(path)
+
+
+def test_skippable_chunks():
+    from rag.evalset import is_skippable_chunk
+
+    prose = "The flight controller adjusts the propeller speed to keep noise low. " * 20
+    assert is_skippable_chunk(prose, 300) is None
+    assert is_skippable_chunk(prose, 100) == "short"
+    assert is_skippable_chunk("References\n[1] Smith 2010 ..." + prose, 300) == "front/back matter"
+    assert is_skippable_chunk("ACKNOWLEDGMENTS The authors thank..." + prose, 300) == "front/back matter"
+    assert is_skippable_chunk("1 2 3 4 5 6 7 8 9 0 . 1 2 3 " * 30, 300) == "mostly symbols or numbers"
+
+
+def test_parse_and_check_generated():
+    from rag.evalset import check_generated, parse_generated
+
+    gen = parse_generated('{"question": "What speed does the X-43A reach?", "answer": "Mach 7", "quote": "reached  Mach 7"}')
+    assert gen and gen["quote"] == "reached Mach 7"
+    assert parse_generated("nope") is None
+    assert parse_generated('{"question": "q?", "answer": "", "quote": "x"}') is None
+    assert check_generated(gen, "the vehicle Reached Mach 7 in flight") is None
+    assert check_generated(gen, "something else") == "quote not in chunk"
+    assert check_generated({**gen, "question": "What did the authors say?"}, "reached mach 7").startswith("banned")
