@@ -72,3 +72,16 @@ def test_parse_and_check_generated():
     assert check_generated(gen, "the vehicle Reached Mach 7 in flight") is None
     assert check_generated(gen, "something else") == "quote not in chunk"
     assert check_generated({**gen, "question": "What did the authors say?"}, "reached mach 7").startswith("banned")
+
+
+def test_split_rows_by_document_and_unanswerable_evenly():
+    from rag.evalset import split_rows
+
+    rows = [{"id": f"{d}-{i}", "doc": str(d), "answerable": True} for d in range(10) for i in range(3)]
+    rows += [{"id": f"u{i}", "doc": "", "answerable": False} for i in range(12)]
+    dev, test = split_rows(rows, seed=1)
+    dev_docs = {r["doc"] for r in dev if r["answerable"]}
+    test_docs = {r["doc"] for r in test if r["answerable"]}
+    assert dev_docs.isdisjoint(test_docs) and len(dev_docs) == 6 and len(test_docs) == 4
+    assert sum(not r["answerable"] for r in dev) == sum(not r["answerable"] for r in test) == 6
+    assert split_rows(rows, seed=1) == (dev, test)
