@@ -53,7 +53,12 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-doc", type=int, default=3)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--out", default=str(OUT), help="where to write drafts")
+    parser.add_argument("--skip-from", help="jsonl of earlier drafts; their chunks are not used again")
     args = parser.parse_args()
+    used = set()
+    if args.skip_from:
+        used = {json.loads(line)["id"] for line in open(args.skip_from) if line.strip()}
     rng = random.Random(args.seed)
 
     with connect() as conn:
@@ -72,12 +77,13 @@ def main() -> int:
         if why:
             skipped[why] += 1
         else:
-            by_doc[blob].append((title, idx, p0, p1, text))
+            if f"g-{blob.rsplit('/', 1)[-1].removesuffix('.pdf')}-{idx}" not in used:
+                by_doc[blob].append((title, idx, p0, p1, text))
     print(f"eligible chunks: {sum(map(len, by_doc.values()))}; skipped: {dict(skipped)}")
 
     kept = dropped = 0
     reasons: dict[str, int] = defaultdict(int)
-    with OUT.open("w") as out:
+    with open(args.out, "w") as out:
         for blob in sorted(by_doc):
             doc = blob.rsplit("/", 1)[-1].removesuffix(".pdf")
             for title, idx, p0, p1, text in sorted(rng.sample(by_doc[blob], min(args.per_doc, len(by_doc[blob])))):
@@ -93,7 +99,7 @@ def main() -> int:
                 }) + "\n")
                 kept += 1
             print(f"{doc}: {kept} kept so far, {dropped} dropped", flush=True)
-    print(f"wrote {OUT.relative_to(ROOT)}: {kept} kept, {dropped} dropped {dict(reasons)}")
+    print(f"wrote {args.out}: {kept} kept, {dropped} dropped {dict(reasons)}")
     return 0
 
 
