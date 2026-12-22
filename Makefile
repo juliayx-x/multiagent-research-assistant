@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check install test ingest ask llm
+.PHONY: up down reset logs psql redis check install test docs ingest ask llm
 
 up:
 	docker compose up -d --wait
@@ -28,6 +28,10 @@ install:
 
 test:
 	uv run pytest -q
+
+# download the nasa ntrs document set (30 pdfs) into data/docs/
+docs:
+	uv run scripts/download_ntrs.py
 
 ingest:
 	uv run scripts/ingest.py
