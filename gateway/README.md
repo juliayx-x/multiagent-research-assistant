@@ -29,7 +29,7 @@ Passwords are hashed with bcrypt. A successful register or login sets an HS256 J
 
 For every `/api/*` request the gateway **deletes any client-sent `X-User-Email`, `Cookie` and `Authorization` header and sets `X-User-Email` from the verified token** before forwarding, so a client cannot act as someone else. It also forwards `X-Request-Id` (generated if the client sent none, echoed on the response).
 
-Users the Python side created in phase 1 to 3 (for example `dev@local`) have the placeholder hash `no-login-in-phase-1`. Nobody can log in with that. Registering that email **claims the row** (it gets a real hash and keeps its documents). That is fine for local development; in a shared deployment you would remove the placeholder path.
+Users the Python side created in phase 1 to 3 (for example `dev@local`) have the placeholder hash `no-login-in-phase-1`. Nobody can log in with that. With `GATEWAY_ENV=dev` (the default), registering that email **claims the row** (it gets a real hash and keeps its documents). With any other `GATEWAY_ENV` the claim is refused (409), so nobody can take over such an account in a shared deployment.
 
 Logout only clears the cookie. Tokens are stateless, so a copied token stays valid until it expires (24 h).
 

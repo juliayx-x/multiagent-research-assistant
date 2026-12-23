@@ -27,6 +27,6 @@ Short log of choices and why. Revisit any of these if the evals say so.
 | rate limits | redis fixed windows (Lua `INCR` + `PEXPIRE`), per user for query and upload, per ip for login and register | counts are shared by every gateway instance (in-memory counters would multiply the limit by the instance count); redis is already running |
 | limiter failure mode | fail open with a logged warning | a redis hiccup should not lock everyone out; the cost is no limiting during the outage |
 | sse through the proxy | `FlushInterval: -1`, `Accept-Encoding: identity`, no `WriteTimeout`, request context cancels upstream | tokens reach the browser as they are produced, long answers are not cut, and a closed tab stops the model call |
-| phase 1 users | registering an email whose row has the placeholder hash claims it | keeps existing dev documents; the placeholder can't be used to log in |
+| phase 1 users | registering an email whose row has the placeholder hash claims it, only when GATEWAY_ENV=dev | keeps existing dev documents; outside dev it would be an account takeover, so it is refused |
 
 Changing the embedding model means changing `vector(1024)` in `db/init/004_chunks.sql` and re-embedding.
