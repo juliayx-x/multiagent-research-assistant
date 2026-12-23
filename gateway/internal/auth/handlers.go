@@ -155,3 +155,8 @@ func (h *Handler) Require(next http.Handler) http.Handler {
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }
+
+// WithUser stores a user in the context the way Require does (used by other packages' tests).
+func WithUser(ctx context.Context, u User) context.Context {
+	return context.WithValue(ctx, ctxKey{}, u)
+}
