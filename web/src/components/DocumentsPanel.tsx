@@ -11,11 +11,13 @@ const BADGE: Record<DocStatus, string> = {
 interface Props {
   docs: Doc[];
   error: string | null;
+  email: string;
   onUpload(files: File[]): void;
   onDelete(doc: Doc): void;
+  onLogout(): void;
 }
 
-export default function DocumentsPanel({ docs, error, onUpload, onDelete }: Props) {
+export default function DocumentsPanel({ docs, error, email, onUpload, onDelete, onLogout }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
@@ -94,6 +96,15 @@ export default function DocumentsPanel({ docs, error, onUpload, onDelete }: Prop
           </li>
         ))}
       </ul>
+
+      <div className="flex items-center justify-between gap-2 border-t border-slate-200 p-3 text-sm">
+        <span className="truncate text-slate-600" title={email}>
+          {email}
+        </span>
+        <button onClick={onLogout} className="shrink-0 text-indigo-600 hover:underline">
+          Sign out
+        </button>
+      </div>
     </aside>
   );
 }
