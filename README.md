@@ -82,17 +82,18 @@ make eval-compare     # table of every run in eval/results/
 
 Full dev run (44 answerable, 7 unanswerable): correct 0.86, citations valid 0.93, cites a gold chunk 0.77, false refusals 0.07, declines unanswerable 1.00 (7/7), latency p50 13.4 s / p95 16.2 s, 2580 tokens in / 34 out on average. Test split only for final numbers.
 
-## phase 3: the app
+## phase 3 and 4: the app
 
-A web UI over the same pipeline: upload PDFs, watch them get processed, ask questions and see the answer stream in with clickable citations. Needs pnpm and Node for the web app.
+A web UI over the same pipeline: upload PDFs, watch them get processed, ask questions and see the answer stream in with clickable citations. Since phase 4 a Go gateway sits in front: sign-in, per-user rate limits, and it is the only way to reach the agent. Needs pnpm, Node and Go for the web app and gateway.
 
 ```bash
 make up        # postgres, redis, azurite (and have ollama running)
-make api       # agent api on :8000
+make api       # agent api on 127.0.0.1:8000 (internal, not for browsers)
+make gateway   # go gateway on :8080 (own terminal)
 make worker    # ingestion worker (own terminal)
 make web       # vite dev server on :5173 (own terminal)
 ```
 
-Open http://localhost:5173. Uploads go to azurite, a redis job tells the worker to parse, chunk and embed the file, and the document turns `ready` in the sidebar. Questions stream back as server-sent events. Until the phase 4 gateway exists, the web dev server proxies `/api` to the agent and the agent trusts an `X-User-Email` header (defaulting to `DEV_USER_EMAIL`).
+Open http://localhost:5173 and register an account. Uploads go to azurite, a redis job tells the worker to parse, chunk and embed the file, and the document turns `ready` in the sidebar. Questions stream back as server-sent events. The web dev server proxies `/api` and `/auth` to the gateway, which checks the session, strips `/api` and sets the `X-User-Email` header the agent trusts. Don't expose the agent port directly.
 
-Details: [agent/README.md](agent/README.md) (endpoints and events), [worker/README.md](worker/README.md), [web/README.md](web/README.md). Tests: `make test` (python) and `make web-test`.
+Details: [gateway/README.md](gateway/README.md) (routes, auth, rate limits), [agent/README.md](agent/README.md) (endpoints and events), [worker/README.md](worker/README.md), [web/README.md](web/README.md). Tests: `make test` (python), `make gateway-test` (go) and `make web-test`.
