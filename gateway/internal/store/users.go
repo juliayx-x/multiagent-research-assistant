@@ -13,17 +13,21 @@ import (
 
 // placeholderHash is what the python side writes when it creates a user without a password
 // (rag/store.py get_or_create_user). It is not a valid bcrypt hash, so nobody can log in
-// with it, and registering that email claims the row.
+// with it. In dev, registering that email claims the row; outside dev that would let anyone
+// take over such an account, so it is reported as ErrExists instead.
 const placeholderHash = "no-login-in-phase-1"
 
-type Users struct{ pool *pgxpool.Pool }
+type Users struct {
+	pool       *pgxpool.Pool
+	allowClaim bool // only true when GATEWAY_ENV=dev
+}
 
-func Connect(ctx context.Context, url string) (*Users, error) {
+func Connect(ctx context.Context, url string, allowClaim bool) (*Users, error) {
 	pool, err := pgxpool.New(ctx, url) // connects lazily, so the gateway can start before postgres
 	if err != nil {
 		return nil, err
 	}
-	return &Users{pool: pool}, nil
+	return &Users{pool: pool, allowClaim: allowClaim}, nil
 }
 
 func (u *Users) Close() { u.pool.Close() }
@@ -36,11 +40,16 @@ func (u *Users) Ping(ctx context.Context) error { return u.pool.Ping(ctx) }
 // concurrent registrations for the same email cannot both win.
 func (u *Users) Create(ctx context.Context, email, hash string) (auth.User, error) {
 	var id string
+	var claimable *string // NULL never matches, so outside dev no existing row is taken over
+	if u.allowClaim {
+		h := placeholderHash
+		claimable = &h
+	}
 	err := u.pool.QueryRow(ctx, `
 		INSERT INTO users (email, password_hash) VALUES ($1, $2)
 		ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash
 		WHERE users.password_hash = $3
-		RETURNING id::text`, email, hash, placeholderHash).Scan(&id)
+		RETURNING id::text`, email, hash, claimable).Scan(&id)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return auth.User{}, auth.ErrExists
 	}

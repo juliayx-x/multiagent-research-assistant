@@ -39,7 +39,7 @@ func run(log *slog.Logger) error {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
-	users, err := store.Connect(ctx, cfg.DatabaseURL)
+	users, err := store.Connect(ctx, cfg.DatabaseURL, cfg.Env == "dev")
 	if err != nil {
 		return err
 	}
