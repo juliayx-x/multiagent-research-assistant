@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-retrieval eval-compare api worker web web-test
+.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-retrieval eval-compare api worker gateway gateway-test web web-test
 
 up:
 	docker compose up -d --wait
@@ -62,12 +62,19 @@ eval-retrieval:
 eval-compare:
 	uv run eval/compare.py
 
-# phase 3 app: run each in its own terminal, then open http://localhost:5173
+# phase 4 app: run each in its own terminal, then open http://localhost:5173
+# the agent is internal: it listens on loopback only and the gateway is the way in
 api:
-	uv run uvicorn agent.app:app --port 8000
+	uv run uvicorn agent.app:app --host 127.0.0.1 --port 8000
 
 worker:
 	uv run python -m worker.main
+
+gateway:
+	cd gateway && go run ./cmd/gateway
+
+gateway-test:
+	cd gateway && go vet ./... && go test ./...
 
 web:
 	cd web && pnpm install --silent && pnpm dev
