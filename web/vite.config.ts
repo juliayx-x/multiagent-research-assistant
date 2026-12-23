@@ -2,17 +2,15 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
-// /api/* goes to the agent on :8000 with the /api prefix removed (until the phase 4 gateway exists)
+// the browser only talks to the go gateway on :8080. It strips /api itself, so nothing is rewritten here.
+// /auth/* is login, register, logout and me; /api/* is proxied on to the (internal) agent.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
     proxy: {
-      "/api": {
-        target: "http://localhost:8000",
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ""),
-      },
+      "/api": "http://localhost:8080",
+      "/auth": "http://localhost:8080",
     },
   },
   test: { environment: "node" },
