@@ -1,6 +1,6 @@
 # agent
 
-Python FastAPI service: uploads, documents and streaming answers. **Internal only**: it trusts the `X-User-Email` request header to say who is calling (default: `DEV_USER_EMAIL`, `dev@local`). The phase 4 Go gateway authenticates users and sets that header, so nothing but the gateway (or the Vite dev proxy locally) may be able to reach this service.
+Python FastAPI service: uploads, documents and streaming answers. **Internal only**: it trusts the `X-User-Email` request header to say who is calling (default: `DEV_USER_EMAIL`, `dev@local`). The Go gateway (`gateway/`, :8080) authenticates users, replaces any client-sent copy of that header with the verified email and proxies `/api/*` here with the prefix stripped. `make api` binds 127.0.0.1 only; keep it off any public network and let only the gateway reach it.
 
 Run: `make api` (uvicorn on http://localhost:8000; docs at `/docs`). Needs postgres, redis and azurite (`make up`) and, for answers, ollama or the Claude API (`LLM_BACKEND`).
 
