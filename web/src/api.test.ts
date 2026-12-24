@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { currentUser, listDocuments, login, setUnauthorizedHandler } from "./api";
+import { currentUser, listDocuments, login, setUnauthorizedHandler, streamQuery } from "./api";
 
 function respond(status: number, body: unknown = {}) {
   vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(body), { status })));
@@ -32,5 +32,31 @@ describe("session handling", () => {
     expect(await currentUser()).toBeNull();
     respond(200, { id: "1", email: "a@b.co" });
     expect(await currentUser()).toEqual({ id: "1", email: "a@b.co" });
+  });
+});
+
+describe("streamQuery", () => {
+  it("sends the mode and dispatches step, sources, token and done events", async () => {
+    const sse = [
+      'event: step\ndata: {"id":1,"role":"planner","status":"start","detail":"","ms":0}\n\n',
+      'event: sources\ndata: {"sources":[]}\n\n',
+      'event: token\ndata: {"text":"hi"}\n\n',
+      'event: done\ndata: {"cited":[],"tokens_in":1,"tokens_out":1,"latency_ms":5,"run_id":null,"steps":3,"revised":false}\n\n',
+    ].join("");
+    const fetchMock = vi.fn(async () => new Response(sse, { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const seen: string[] = [];
+    await streamQuery("q", "agent", new AbortController().signal, {
+      onStep: (s) => seen.push(`step:${s.role}`),
+      onSources: () => seen.push("sources"),
+      onToken: (t) => seen.push(`token:${t}`),
+      onDone: (d) => seen.push(`done:${d.steps}`),
+      onError: (m) => seen.push(`error:${m}`),
+    });
+    expect(seen).toEqual(["step:planner", "sources", "token:hi", "done:3"]);
+    expect(JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)).toEqual({
+      question: "q",
+      mode: "agent",
+    });
   });
 });

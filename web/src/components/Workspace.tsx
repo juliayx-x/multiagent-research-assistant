@@ -3,7 +3,7 @@ import { deleteDocument, listDocuments, streamQuery, uploadDocument } from "../a
 import ChatPanel from "./ChatPanel";
 import CitationPanel from "./CitationPanel";
 import DocumentsPanel from "./DocumentsPanel";
-import type { Doc, Message } from "../types";
+import type { AgentStep, Doc, Message, QueryMode } from "../types";
 
 const POLL_MS = 2000;
 
@@ -17,6 +17,7 @@ export default function Workspace({ email, onLogout }: Props) {
   const [docError, setDocError] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [selected, setSelected] = useState<{ messageId: number; n: number } | null>(null);
+  const [mode, setMode] = useState<QueryMode>("agent");
   const abort = useRef<AbortController | null>(null);
   const nextId = useRef(1);
 
@@ -62,6 +63,13 @@ export default function Workspace({ email, onLogout }: Props) {
     refresh();
   }
 
+  // a step arrives as "start" then "done"/"error" with the same id; a revision rewrites the draft
+  function applyStep(m: Message, step: AgentStep): Message {
+    const known = m.steps.some((s) => s.id === step.id);
+    const steps = known ? m.steps.map((s) => (s.id === step.id ? step : s)) : [...m.steps, step];
+    return step.role === "revise" && step.status === "start" ? { ...m, steps, answer: "" } : { ...m, steps };
+  }
+
   function update(id: number, change: (m: Message) => Message) {
     setMessages((all) => all.map((m) => (m.id === id ? change(m) : m)));
   }
@@ -73,9 +81,10 @@ export default function Workspace({ email, onLogout }: Props) {
     setSelected(null);
     setMessages((all) => [
       ...all,
-      { id, question, answer: "", sources: [], done: null, error: null, streaming: true, stopped: false },
+      { id, question, answer: "", sources: [], steps: [], done: null, error: null, streaming: true, stopped: false },
     ]);
-    await streamQuery(question, controller.signal, {
+    await streamQuery(question, mode, controller.signal, {
+      onStep: (step) => update(id, (m) => applyStep(m, step)),
       onSources: (sources) => update(id, (m) => ({ ...m, sources })),
       onToken: (text) => update(id, (m) => ({ ...m, answer: m.answer + text })),
       onDone: (done) => update(id, (m) => ({ ...m, done })),
@@ -95,6 +104,8 @@ export default function Workspace({ email, onLogout }: Props) {
       <ChatPanel
         messages={messages}
         busy={busy}
+        mode={mode}
+        onMode={setMode}
         selected={selected}
         onAsk={ask}
         onStop={() => abort.current?.abort()}

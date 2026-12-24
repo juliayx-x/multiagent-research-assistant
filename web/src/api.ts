@@ -1,5 +1,5 @@
 import { readSSE } from "./parseSSE";
-import type { DoneInfo, Doc, Source } from "./types";
+import type { AgentStep, DoneInfo, Doc, QueryMode, Source } from "./types";
 
 const BASE = "/api"; // the vite dev server proxies this to the go gateway (see vite.config.ts)
 
@@ -85,6 +85,7 @@ export async function deleteDocument(id: string): Promise<void> {
 }
 
 export interface QueryHandlers {
+  onStep?(step: AgentStep): void;
   onSources(sources: Source[]): void;
   onToken(text: string): void;
   onDone(info: DoneInfo): void;
@@ -92,18 +93,24 @@ export interface QueryHandlers {
 }
 
 /** POSTs a question and dispatches the sse events it streams back. Aborting stops it quietly. */
-export async function streamQuery(question: string, signal: AbortSignal, handlers: QueryHandlers): Promise<void> {
+export async function streamQuery(
+  question: string,
+  mode: QueryMode,
+  signal: AbortSignal,
+  handlers: QueryHandlers,
+): Promise<void> {
   try {
     const res = await apiFetch(`${BASE}/query`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, mode }),
       signal,
     });
     if (!res.ok || !res.body) throw await failure(res);
     for await (const { event, data } of readSSE(res.body)) {
       const payload = JSON.parse(data);
-      if (event === "sources") handlers.onSources(payload.sources);
+      if (event === "step") handlers.onStep?.(payload);
+      else if (event === "sources") handlers.onSources(payload.sources);
       else if (event === "token") handlers.onToken(payload.text);
       else if (event === "done") handlers.onDone(payload);
       else if (event === "error") handlers.onError(payload.message);
