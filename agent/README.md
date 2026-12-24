@@ -13,20 +13,38 @@ Run: `make api` (uvicorn on http://localhost:8000; docs at `/docs`). Needs postg
 | `GET /documents` | the user's documents, newest first |
 | `GET /documents/{id}` | one document, `404` if not theirs |
 | `DELETE /documents/{id}` | removes the row (chunks cascade) and the blob; `204` |
-| `POST /query` | body `{"question": "...", "k": 5}` (`k` optional, 1-20). Server-sent events, below |
+| `POST /query` | body `{"question": "...", "mode": "agent", "k": 5}`. `mode` is `agent` (default) or `simple` (one search, one answer); `k` (1-20) only applies to `simple`. Server-sent events, below |
 
 A document is `{id, title, status, error, page_count, chunk_count, created_at, updated_at}`, `status` one of `pending`, `processing`, `ready`, `failed`. `title` is the uploaded file name (there is no content-hash column, so uploads are deduplicated per user by file name).
 
 ## query events
 
 ```
+event: step      data: {"id": 2, "role": "search", "status": "start|done|error", "detail": "...", "ms": 840}   (agent mode, many)
 event: sources   data: {"sources": [{"n": 1, "document_id", "title", "pages": "pp. 3-4", "snippet", "score"}, ...]}
 event: token     data: {"text": "..."}          (many)
 event: done      data: {"cited": [1, 3], "tokens_in": 2453, "tokens_out": 80, "latency_ms": 21455, "run_id": "<uuid>"}
 event: error     data: {"message": "..."}       (instead of done, if anything fails)
 ```
 
-`cited` lists the `[n]` markers the answer actually used. If the user has no `ready` documents, `sources` is empty and a single `token` explains that. If the sources don't contain the answer, the model says so in its text. Each query is traced in `runs` / `run_steps` (tag `api`); `run_id` points at it.
+`simple` mode sends `sources`, `token`..., `done`. `agent` mode adds `step` events (clients that ignore them still work) and `done` also carries `steps` (count), `revised` (bool) and `llm_calls`. A step is announced with `status: "start"` and later repeated with the same `id` and `status: "done"` (or `"error"`) plus `ms`. `sources` is sent once the research step ends and again, with the full numbered list, if the critic's extra searches found more (numbers never change, new sources are appended). `cited` lists the `[n]` markers the final answer actually used. If the user has no `ready` documents, `sources` is empty and a single `token` explains that. Each query is traced in `runs` / `run_steps` (tag `api`); `run_id` points at it.
+
+## the agent loop (`rag/agentloop.py`, `rag/llm.py`)
+
+```
+question -> planner -> researcher (search_documents tool, several calls) -> writer -> critic -> [revise once]
+```
+
+| role | what it does | step `detail` |
+|---|---|---|
+| planner | model call (JSON) turns the question into 1-4 focused queries, or none for small talk. Unparseable reply: the question itself is the query | the queries, `\|`-separated |
+| search | one `search_documents(query, k)` call (vector search scoped to the user). The researcher model decides what to call, seeded with the planner's queries; hits are deduped by chunk id and numbered 1..n in first-seen order. If the model makes no tool call, the planner's queries are run directly so the loop never dead-ends | `query -> N new sources` |
+| writer | the phase 1 grounded-answer prompt over all collected sources, tokens streamed | `N sources` |
+| critic | model call (JSON `{ok, problems, missing_queries}`) plus a local check that every `[n]` exists. Not ok: run `missing_queries`, then the writer revises once (the UI clears the draft on the `revise` step) | `ok` or the problems |
+
+Tool calling is native: ollama `chat(tools=...)` with `think=False`; for Claude, the Messages API manual tool-use loop (tool choice stays `auto`, the fallback beta is kept, a `refusal` stop reason raises). Tool inputs are validated; bad ones are answered with an error text, not run.
+
+Limits (env vars, defaults in code): `AGENT_MAX_STEPS` 14, `AGENT_MAX_TOOL_CALLS` 6, `AGENT_MAX_SOURCES` 8, `AGENT_MAX_QUERIES` 4, `AGENT_SEARCH_K` 4 (passages per search), `AGENT_MAX_REVISIONS` 1, `AGENT_TIMEOUT_S` 300. Stages that would exceed the step or time budget are skipped; the writer always runs if any source was found. Every step is traced in `run_steps` (`planner`, `search`, `writer`, `critic`, `revise`) with latency and tokens. The gateway needs no change: `step` events stream through it like tokens.
 
 ## settings
 
@@ -41,7 +59,6 @@ All optional; defaults work with `make up`.
 | `MAX_UPLOAD_MB` | `25` |
 | `DEV_USER_EMAIL` | `dev@local` |
 | `LLM_BACKEND`, `OLLAMA_MODEL`, `TOP_K`, ... | see the root README |
+| `AGENT_MAX_STEPS`, `AGENT_MAX_TOOL_CALLS`, ... | agent loop limits, see above |
 
-CORS allows `http://localhost:5173`. Code: `app.py` (factory), `documents.py`, `query.py`, `deps.py` (injectable dependencies, overridden by fakes in `tests/test_api.py`), `repo.py` (sql).
-
-phase 5 will replace the single-shot answer with a planner -> retriever -> writer -> critic loop behind the same endpoint.
+CORS allows `http://localhost:5173`. Code: `app.py` (factory), `documents.py`, `query.py`, `deps.py` (injectable dependencies incl. the llm, overridden by fakes in `tests/test_api.py`), `repo.py` (sql).

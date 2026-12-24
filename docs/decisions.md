@@ -28,5 +28,10 @@ Short log of choices and why. Revisit any of these if the evals say so.
 | limiter failure mode | fail open with a logged warning | a redis hiccup should not lock everyone out; the cost is no limiting during the outage |
 | sse through the proxy | `FlushInterval: -1`, `Accept-Encoding: identity`, no `WriteTimeout`, request context cancels upstream | tokens reach the browser as they are produced, long answers are not cut, and a closed tab stops the model call |
 | phase 1 users | registering an email whose row has the placeholder hash claims it, only when GATEWAY_ENV=dev | keeps existing dev documents; outside dev it would be an account takeover, so it is refused |
+| agent loop | custom bounded loop (`rag/agentloop.py`, ~300 lines), not LangGraph / CrewAI / Claude Managed Agents | the flow is fixed and tiny (4 roles, 1 revision); a plain generator is easy to read, test with a scripted fake model, stream as sse and bound by hand. Frameworks pay off for branching graphs, persistence, human-in-the-loop or many tools |
+| role split | planner, researcher, writer, critic as separate prompts on the same backend | each prompt is short and does one job, which small local models follow far better than one big prompt; the writer is the phase 1 prompt unchanged, so simple mode stays the baseline |
+| critic | one json verdict plus a local `[n]` range check, then at most one revision | catches bad citations and missed evidence cheaply; a second revision costs another full answer for little gain. Unparseable verdicts count as ok so the critic can never block an answer |
+| tool calling | native tool calls (ollama tools, Claude tool use) with `search_documents(query, k)`; if the model makes no call the planner's queries run directly | the model chooses follow-up searches from what it saw, and the fallback means a weak model can't dead-end the loop |
+| limits | 14 steps, 6 tool calls, 8 sources, 1 revision, 300 s, all env-tunable | every stage is bounded, so a bad model output costs a capped amount of time and tokens |
 
 Changing the embedding model means changing `vector(1024)` in `db/init/004_chunks.sql` and re-embedding.

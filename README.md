@@ -82,6 +82,23 @@ make eval-compare     # table of every run in eval/results/
 
 Full dev run (44 answerable, 7 unanswerable): correct 0.86, citations valid 0.93, cites a gold chunk 0.77, false refusals 0.07, declines unanswerable 1.00 (7/7), latency p50 13.4 s / p95 16.2 s, 2580 tokens in / 34 out on average. Test split only for final numbers.
 
+## phase 5: agent mode
+
+`POST /query` takes `mode`: `agent` (default) runs a bounded planner -> researcher (tool calling) -> writer -> critic loop with at most one revision; `simple` is the single search + single answer from phase 1. The web app has a toggle and shows each step live; `make eval-agent` evaluates it (`uv run eval/run.py --mode agent`). Design and limits: [agent/README.md](agent/README.md). Results:
+
+Dev subset (20 answerable questions, qwen3:8b, same machine; the full 51 would have taken over an hour in agent mode, and the 20-question sample has no unanswerable questions). Small sample: differences of one or two questions are noise.
+
+| | simple (`baseline-n20`) | agent (`agent-n20`) |
+|---|---|---|
+| hit@5 / mrr@10 | 0.80 / 0.71 | 0.90 / 0.74 |
+| correct (judge) | 0.75 | 0.80 |
+| citations valid / cites gold | 0.85 / 0.75 | 0.90 / 0.80 |
+| false refusals | 0.15 | 0.10 |
+| latency p50 / p95 | 26.8 s / 38.8 s | 90.5 s / 119.7 s |
+| mean LLM calls per question | 1.0 | 4.5 |
+
+Agent mode is a little better on this sample and about 3.4x slower. (The slower p50 than the 13 s in phase 2 comes from the machine being busy during these runs.)
+
 ## phase 3 and 4: the app
 
 A web UI over the same pipeline: upload PDFs, watch them get processed, ask questions and see the answer stream in with clickable citations. Since phase 4 a Go gateway sits in front: sign-in, per-user rate limits, and it is the only way to reach the agent. Needs pnpm, Node and Go for the web app and gateway.
