@@ -21,6 +21,11 @@ def create_app() -> FastAPI:
         checks = {"db": repo.ping(), "redis": queue.ping(), "blob": blob.ping()}
         return {"status": "ok" if all(checks.values()) else "degraded", **checks}
 
+    @app.get("/healthz")
+    def healthz():
+        """liveness: the process is up. touches no dependency, so a database outage does not restart it."""
+        return {"status": "ok"}
+
     app.include_router(documents.router)
     app.include_router(query.router)
     return app

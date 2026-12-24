@@ -244,3 +244,12 @@ def test_query_agent_mode_streams_steps_sources_tokens_done(env):
     done = events[-1][1]
     assert done["cited"] == [1] and done["revised"] is False and done["steps"] == 4
     assert env.traces[0].steps == ["planner", "search", "writer", "critic"] and env.traces[0].status == "done"
+
+
+def test_healthz_touches_no_dependency():
+    from fastapi.testclient import TestClient
+
+    from agent.app import create_app
+
+    res = TestClient(create_app()).get("/healthz")
+    assert res.status_code == 200 and res.json() == {"status": "ok"}
