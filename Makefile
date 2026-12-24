@@ -29,6 +29,13 @@ install:
 test:
 	uv run pytest -q
 
+# the four app images against the local postgres/redis/azurite and the host ollama (needs JWT_SECRET)
+prod-up:
+	JWT_SECRET=$${JWT_SECRET:-$$(openssl rand -hex 32)} docker compose -f docker-compose.prod.yml up --build -d --wait
+
+prod-down:
+	JWT_SECRET=unused docker compose -f docker-compose.prod.yml down
+
 # apply db/init/*.sql that have not run yet (records them in schema_migrations)
 migrate:
 	uv run python -m rag.migrate

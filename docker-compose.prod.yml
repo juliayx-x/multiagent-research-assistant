@@ -1,0 +1,70 @@
+# prod-like run of the four app images on this machine, against the postgres/redis/azurite from
+# docker-compose.yml and the ollama running on the host. nothing here is used in azure (see infra/).
+#   JWT_SECRET=$(openssl rand -hex 32) docker compose -f docker-compose.prod.yml up --build -d
+name: rag-prod
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql://rag:rag_local_pw@host.docker.internal:5432/rag
+  REDIS_URL: redis://host.docker.internal:6379/0
+  # azurite's public dev account again, reached through the host
+  AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://host.docker.internal:10000/devstoreaccount1;
+  OLLAMA_HOST: http://host.docker.internal:11434
+  OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+  # models come from the host's huggingface cache instead of being downloaded again
+  HF_HUB_OFFLINE: "1"
+
+x-model-cache: &model-cache
+  - ${HF_CACHE:-~/.cache/huggingface}:/models
+
+services:
+  migrate:
+    build: {context: ., dockerfile: agent/Dockerfile}
+    image: rag-agent:p7
+    command: ["python", "-m", "rag.migrate"]
+    environment: *app-env
+    restart: "no"
+
+  agent:
+    build: {context: ., dockerfile: agent/Dockerfile}
+    image: rag-agent:p7
+    environment: *app-env
+    volumes: *model-cache
+    mem_limit: 3g
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  worker:
+    build: {context: ., dockerfile: agent/Dockerfile}
+    image: rag-agent:p7
+    command: ["python", "-m", "worker.main"]
+    healthcheck: {disable: true} # the image check probes the agent port; the worker has no http server
+    environment: *app-env
+    volumes: *model-cache
+    mem_limit: 3g
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  gateway:
+    build: {context: gateway}
+    image: rag-gateway:p7
+    environment:
+      PORT: "8080"
+      AGENT_URL: http://agent:8000
+      DATABASE_URL: postgresql://rag:rag_local_pw@host.docker.internal:5432/rag
+      REDIS_URL: redis://host.docker.internal:6379/0
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (at least 32 characters)}
+      GATEWAY_ENV: prod
+      TRUST_PROXY: "true"
+      COOKIE_SECURE: "false" # plain http on localhost; in azure this stays on (the prod default)
+    depends_on:
+      agent: {condition: service_healthy}
+
+  web:
+    build: {context: web}
+    image: rag-web:p7
+    environment:
+      GATEWAY_URL: http://gateway:8080
+    ports:
+      - "${WEB_PORT:-8088}:8080"
+    depends_on:
+      gateway: {condition: service_healthy}
