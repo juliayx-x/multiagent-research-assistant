@@ -24,3 +24,17 @@ def test_rerank_is_stable_on_ties_and_does_not_mutate_input():
 
 def test_rerank_empty():
     assert rerank("q", [], fake_scorer, top_k=5) == []
+
+
+def test_ft_falls_back_to_base_when_weights_are_missing(tmp_path, monkeypatch):
+    import dataclasses
+
+    from rag import rerank as mod
+
+    monkeypatch.setattr(mod, "settings", dataclasses.replace(mod.settings, reranker_ft_path=tmp_path / "nope", reranker_model="base-model"))
+    assert mod.model_path("ft") == "base-model"
+    (tmp_path / "ft").mkdir()
+    (tmp_path / "ft" / "config.json").write_text("{}")
+    monkeypatch.setattr(mod, "settings", dataclasses.replace(mod.settings, reranker_ft_path=tmp_path / "ft"))
+    assert mod.model_path("ft") == str(tmp_path / "ft")
+    assert mod.model_path("base") == "base-model"

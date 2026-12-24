@@ -1,11 +1,14 @@
 """cross-encoder reranking: rescore (query, passage) pairs jointly and reorder the candidates."""
 
 import dataclasses
+import logging
 from collections.abc import Callable, Sequence
 from functools import lru_cache
 from pathlib import Path
 
 from rag.config import settings
+
+log = logging.getLogger(__name__)
 
 # scores a query against passages; one float per passage, higher is more relevant
 Scorer = Callable[[str, Sequence[str]], list[float]]
@@ -32,12 +35,13 @@ def device() -> str:
 
 
 def model_path(kind: str) -> str:
-    """which weights a RERANKER setting means: the base model name, or the fine-tuned directory."""
+    """which weights a RERANKER setting means: the base model name, or the fine-tuned directory.
+    the fine-tuned weights are not in git, so a checkout without them falls back to the base model."""
     if kind == "ft":
         path = Path(settings.reranker_ft_path)
-        if not (path / "config.json").exists():
-            raise FileNotFoundError(f"no fine-tuned reranker at {path}; run `make reranker-train` first")
-        return str(path)
+        if (path / "config.json").exists():
+            return str(path)
+        log.warning("no fine-tuned reranker at %s (run `make reranker-train`); using the base model", path)
     return settings.reranker_model
 
 
