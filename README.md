@@ -23,8 +23,9 @@ React + TS  ──SSE──▶  Go gateway  ──▶  FastAPI agent service ─
 | `worker/` | ingestion worker |
 | `ml/` | PyTorch reranker fine-tuning |
 | `eval/` | eval set and scripts |
-| `db/init/` | schema, applied on first postgres start |
-| `docs/` | decisions and scope |
+| `db/init/` | schema, applied on first postgres start (or by `make migrate`) |
+| `infra/` | Bicep templates for Azure |
+| `docs/` | decisions, scope and the deploy runbook |
 
 ## local setup
 
@@ -129,6 +130,17 @@ Dev numbers for the fine-tuned model are somewhat optimistic (some dev documents
 | latency p50 / p95 | 26.8 s / 38.8 s | 23.9 s / 34.5 s |
 
 The answer-level run was not repeated on the test split (it would need a matching baseline run, about 15 minutes each on this machine). The dev advantage is partly the optimism noted above.
+
+## deploy to azure
+
+Prepared, not deployed: Dockerfiles for the four services, Bicep templates in `infra/` (Container Apps, Postgres with pgvector, Managed Redis, Blob, Key Vault, managed identity), CI in `.github/workflows/ci.yml` and a manual `deploy.yml`. The cloud answers come from Ollama on CPU, or from Claude with one parameter.
+
+```bash
+make up && make prod-up    # run the four images locally, prod-like, on http://localhost:8088
+make prod-down
+```
+
+Setup, deploy commands, cost estimate and teardown: [docs/deploy.md](docs/deploy.md).
 
 ## phase 3 and 4: the app
 
