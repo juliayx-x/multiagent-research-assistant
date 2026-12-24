@@ -1,0 +1,132 @@
+name: deploy
+
+# manual only: nothing is deployed by a push. Needs the secrets and variables listed in docs/deploy.md.
+on:
+  workflow_dispatch:
+    inputs:
+      llm_backend:
+        description: LLM backend in the cloud
+        type: choice
+        options: [ollama, anthropic]
+        default: ollama
+      ollama_model:
+        description: model the ollama container serves (CPU only; keep it small)
+        type: string
+        default: qwen3:4b
+
+permissions:
+  id-token: write # azure/login exchanges this github token for an azure token (OIDC, no stored password)
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+  LOCATION: ${{ vars.AZURE_LOCATION }}
+  IMAGE_TAG: ${{ github.sha }}
+  JWT_SECRET: ${{ secrets.JWT_SECRET }}
+  POSTGRES_ADMIN_PASSWORD: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production # optional approval gate; its name is part of the OIDC subject
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: resource group
+        run: az group create --name "$RESOURCE_GROUP" --location "$LOCATION" --output none
+
+      # parameters go in a temporary json file built from the secrets (a .bicepparam file cannot be mixed with inline values)
+      - name: build parameters
+        run: |
+          jq -n --arg jwt "$JWT_SECRET" --arg pg "$POSTGRES_ADMIN_PASSWORD" --arg ak "$ANTHROPIC_API_KEY" \
+            --arg tag "$IMAGE_TAG" --arg backend '${{ inputs.llm_backend }}' --arg model '${{ inputs.ollama_model }}' '{
+              "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+              contentVersion: "1.0.0.0",
+              parameters: {
+                jwtSecret: {value: $jwt}, postgresAdminPassword: {value: $pg}, anthropicApiKey: {value: $ak},
+                imageTag: {value: $tag}, llmBackend: {value: $backend}, ollamaModel: {value: $model}
+              }}' > "$RUNNER_TEMP/params.json"
+
+      # 1. registry and data services first, so there is somewhere to push the images
+      - name: infrastructure (no apps yet)
+        id: infra
+        run: |
+          az deployment group create --resource-group "$RESOURCE_GROUP" \
+            --name infra-${{ github.run_number }} --template-file infra/main.bicep \
+            --parameters "@$RUNNER_TEMP/params.json" deployApps=false \
+            --query 'properties.outputs.acrName.value' --output tsv > acr.txt
+          echo "acr=$(cat acr.txt)" >> "$GITHUB_OUTPUT"
+
+      # 2. images, tagged with the commit
+      - name: log in to the registry
+        run: az acr login --name '${{ steps.infra.outputs.acr }}'
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: build and push images
+        env:
+          REGISTRY: ${{ steps.infra.outputs.acr }}.azurecr.io
+        run: |
+          set -e
+          build() { # name context dockerfile
+            docker buildx build --push --platform linux/amd64 \
+              --cache-from "type=registry,ref=$REGISTRY/rag-$1:cache" \
+              --cache-to "type=registry,ref=$REGISTRY/rag-$1:cache,mode=max" \
+              -t "$REGISTRY/rag-$1:$IMAGE_TAG" -f "$3" "$2"
+          }
+          build gateway gateway gateway/Dockerfile
+          build web web web/Dockerfile
+          build agent . agent/Dockerfile
+          build ollama ollama ollama/Dockerfile
+
+      # 3. apps
+      - name: infrastructure and apps
+        id: apps
+        run: |
+          az deployment group create --resource-group "$RESOURCE_GROUP" \
+            --name apps-${{ github.run_number }} --template-file infra/main.bicep \
+            --parameters "@$RUNNER_TEMP/params.json" deployApps=true \
+            --query 'properties.outputs' --output json > outputs.json
+          echo "web=$(jq -r .webUrl.value outputs.json)" >> "$GITHUB_OUTPUT"
+          echo "job=$(jq -r .migrateJobName.value outputs.json)" >> "$GITHUB_OUTPUT"
+
+      # 4. schema
+      - name: run migrations
+        run: |
+          az extension add --name containerapp --upgrade --only-show-errors
+          exec_name=$(az containerapp job start --name '${{ steps.apps.outputs.job }}' --resource-group "$RESOURCE_GROUP" --query name --output tsv)
+          for _ in $(seq 1 60); do
+            status=$(az containerapp job execution show --name '${{ steps.apps.outputs.job }}' --resource-group "$RESOURCE_GROUP" --job-execution-name "$exec_name" --query properties.status --output tsv)
+            echo "migrate: $status"
+            case "$status" in
+              Succeeded) exit 0 ;;
+              Failed|Stopped|Degraded) exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "migrate timed out"; exit 1
+
+      # 5. smoke check: the page loads and the gateway answers behind it (401 = running, not signed in)
+      - name: smoke check
+        run: |
+          url='${{ steps.apps.outputs.web }}'
+          for _ in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$url/"; then break; fi
+            sleep 10
+          done
+          curl -fsS -o /dev/null "$url/"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$url/auth/me")
+          [ "$code" = 401 ] || { echo "expected 401 from /auth/me, got $code"; exit 1; }
+          echo "deployed: $url"
