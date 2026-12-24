@@ -23,6 +23,10 @@ import (
 )
 
 func main() {
+	// the distroless image has no shell or curl, so its HEALTHCHECK runs the binary itself
+	if len(os.Args) > 1 && os.Args[1] == "healthcheck" {
+		os.Exit(healthcheck())
+	}
 	log := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 	if err := run(log); err != nil {
 		log.Error("gateway stopped", "err", err)
@@ -104,4 +108,22 @@ func run(log *slog.Logger) error {
 	// streams still open after the grace period are cut
 	_ = srv.Close()
 	return nil
+}
+
+// healthcheck asks the local gateway for /healthz; exit code 0 means healthy.
+func healthcheck() int {
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	client := &http.Client{Timeout: 3 * time.Second}
+	res, err := client.Get("http://127.0.0.1:" + port + "/healthz")
+	if err != nil {
+		return 1
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return 1
+	}
+	return 0
 }
