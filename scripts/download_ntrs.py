@@ -140,15 +140,20 @@ def main() -> int:
     parser.add_argument("--query", default="unmanned aerial vehicle flight control")
     parser.add_argument("--count", type=int, default=30)
     parser.add_argument("--from-manifest", action="store_true")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST, help="where to write (or read) the manifest")
+    parser.add_argument("--exclude-manifest", type=Path, help="skip documents listed in this manifest (e.g. the eval set)")
     args = parser.parse_args()
 
     settings.docs_dir.mkdir(parents=True, exist_ok=True)
     if args.from_manifest:
-        candidates = json.loads(MANIFEST.read_text())["docs"]
+        candidates = json.loads(args.manifest.read_text())["docs"]
         count = len(candidates)
     else:
         print(f"searching ntrs for {args.query!r}")
         candidates = pick_candidates(search(args.query))
+        if args.exclude_manifest:
+            skip = {d["id"] for d in json.loads(args.exclude_manifest.read_text())["docs"]}
+            candidates = [c for c in candidates if c["id"] not in skip]
         count = args.count
         print(f"{len(candidates)} candidates after metadata filters")
 
@@ -169,8 +174,8 @@ def main() -> int:
         print(f"[{len(kept)}/{count}] {entry['id']} {pages}p {entry['title'][:70]}")
 
     if not args.from_manifest:
-        MANIFEST.write_text(json.dumps({"query": args.query, "docs": kept}, indent=2) + "\n")
-        print(f"wrote {MANIFEST.relative_to(ROOT)}")
+        args.manifest.write_text(json.dumps({"query": args.query, "docs": kept}, indent=2) + "\n")
+        print(f"wrote {args.manifest}")
     print(f"done: {len(kept)} documents in {settings.docs_dir}")
     return 0 if kept else 1
 
