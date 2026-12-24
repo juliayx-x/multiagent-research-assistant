@@ -59,6 +59,11 @@ All optional; defaults work with `make up`.
 | `MAX_UPLOAD_MB` | `25` |
 | `DEV_USER_EMAIL` | `dev@local` |
 | `LLM_BACKEND`, `OLLAMA_MODEL`, `TOP_K`, ... | see the root README |
+| `RETRIEVAL_MODE` | `vector` or `hybrid` (vector + postgres full text, fused with RRF); applies to simple mode, the agent's `search_documents` tool and the eval |
+| `RERANKER` | `none`, `base` or `ft`: rescore the candidates with a cross-encoder before keeping the top k |
+| `RERANKER_MODEL`, `RERANKER_FT_PATH` | base cross-encoder (default `cross-encoder/ms-marco-MiniLM-L-6-v2`) and the fine-tuned weights (`ml/models/reranker-ft`) |
+| `RRF_K`, `CANDIDATES_PER_RETRIEVER`, `RERANK_CANDIDATES` | `60`, `50`, `30`: RRF constant, top-N taken from each retriever, candidates the reranker rescores |
+| `RERANK_MAX_LENGTH`, `RERANK_DEVICE` | `512`; empty = cuda if present, else cpu (set `mps` to try the gpu on a mac) |
 | `AGENT_MAX_STEPS`, `AGENT_MAX_TOOL_CALLS`, ... | agent loop limits, see above |
 
 CORS allows `http://localhost:5173`. Code: `app.py` (factory), `documents.py`, `query.py`, `deps.py` (injectable dependencies incl. the llm, overridden by fakes in `tests/test_api.py`), `repo.py` (sql).
