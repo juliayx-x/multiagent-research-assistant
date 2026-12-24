@@ -44,6 +44,14 @@ class Settings:
     blob_connection_string: str
     blob_container: str
     max_upload_mb: int
+    retrieval_mode: str  # "vector" or "hybrid"
+    rrf_k: int
+    candidates_per_retriever: int  # top-N from each of vector and keyword search before fusion
+    reranker: str  # "none", "base" or "ft"
+    reranker_model: str
+    reranker_ft_path: Path
+    rerank_candidates: int  # how many fused candidates the cross-encoder rescores
+    rerank_max_length: int
 
 
 def load() -> Settings:
@@ -65,6 +73,14 @@ def load() -> Settings:
         blob_connection_string=os.getenv("AZURE_STORAGE_CONNECTION_STRING", AZURITE_CONNECTION_STRING),
         blob_container=os.getenv("BLOB_CONTAINER", "uploads"),
         max_upload_mb=int(os.getenv("MAX_UPLOAD_MB", "25")),
+        retrieval_mode=os.getenv("RETRIEVAL_MODE", "vector").lower(),
+        rrf_k=int(os.getenv("RRF_K", "60")),
+        candidates_per_retriever=int(os.getenv("CANDIDATES_PER_RETRIEVER", "50")),
+        reranker=os.getenv("RERANKER", "none").lower(),
+        reranker_model=os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2"),
+        reranker_ft_path=ROOT / os.getenv("RERANKER_FT_PATH", "ml/models/reranker-ft"),
+        rerank_candidates=int(os.getenv("RERANK_CANDIDATES", "30")),
+        rerank_max_length=int(os.getenv("RERANK_MAX_LENGTH", "512")),
     )
 
 
