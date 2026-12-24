@@ -20,14 +20,15 @@ def rerank(query: str, hits: list, scorer: Scorer, top_k: int) -> list:
     return [dataclasses.replace(hits[i], score=float(scores[i])) for i in order[:top_k]]
 
 
-def _device() -> str:
+def device() -> str:
+    """RERANK_DEVICE if set. otherwise cuda when there is one, else cpu: a 22M-parameter cross-encoder scores
+    30 passages in about half a second on cpu, and on a mac mps scoring stalled for ~15 minutes while
+    bge-m3 and ollama also held the gpu."""
+    if settings.rerank_device:
+        return settings.rerank_device
     import torch
 
-    if torch.cuda.is_available():
-        return "cuda"
-    if torch.backends.mps.is_available():
-        return "mps"
-    return "cpu"
+    return "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def model_path(kind: str) -> str:
@@ -45,7 +46,7 @@ def load_scorer(kind: str) -> Scorer:
     """loads the cross-encoder on first use (a second or two, ~100 MB for MiniLM) and keeps it."""
     from sentence_transformers import CrossEncoder
 
-    model = CrossEncoder(model_path(kind), device=_device(), max_length=settings.rerank_max_length)
+    model = CrossEncoder(model_path(kind), device=device(), max_length=settings.rerank_max_length)
 
     def score(query: str, passages: Sequence[str]) -> list[float]:
         return [float(s) for s in model.predict([(query, p) for p in passages], batch_size=16, show_progress_bar=False)]

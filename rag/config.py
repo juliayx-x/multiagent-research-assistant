@@ -52,6 +52,7 @@ class Settings:
     reranker_ft_path: Path
     rerank_candidates: int  # how many fused candidates the cross-encoder rescores
     rerank_max_length: int
+    rerank_device: str  # "" = auto
 
 
 def load() -> Settings:
@@ -81,6 +82,7 @@ def load() -> Settings:
         reranker_ft_path=ROOT / os.getenv("RERANKER_FT_PATH", "ml/models/reranker-ft"),
         rerank_candidates=int(os.getenv("RERANK_CANDIDATES", "30")),
         rerank_max_length=int(os.getenv("RERANK_MAX_LENGTH", "512")),
+        rerank_device=os.getenv("RERANK_DEVICE", ""),
     )
 
 
