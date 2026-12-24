@@ -1,0 +1,53 @@
+"""cross-encoder reranking: rescore (query, passage) pairs jointly and reorder the candidates."""
+
+import dataclasses
+from collections.abc import Callable, Sequence
+from functools import lru_cache
+from pathlib import Path
+
+from rag.config import settings
+
+# scores a query against passages; one float per passage, higher is more relevant
+Scorer = Callable[[str, Sequence[str]], list[float]]
+
+
+def rerank(query: str, hits: list, scorer: Scorer, top_k: int) -> list:
+    """the hits reordered by scorer, best first, cut to top_k. each returned hit carries the new score."""
+    if not hits:
+        return []
+    scores = scorer(query, [h.text for h in hits])
+    order = sorted(range(len(hits)), key=lambda i: -scores[i])  # stable: ties keep retrieval order
+    return [dataclasses.replace(hits[i], score=float(scores[i])) for i in order[:top_k]]
+
+
+def _device() -> str:
+    import torch
+
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+def model_path(kind: str) -> str:
+    """which weights a RERANKER setting means: the base model name, or the fine-tuned directory."""
+    if kind == "ft":
+        path = Path(settings.reranker_ft_path)
+        if not (path / "config.json").exists():
+            raise FileNotFoundError(f"no fine-tuned reranker at {path}; run `make reranker-train` first")
+        return str(path)
+    return settings.reranker_model
+
+
+@lru_cache(maxsize=2)
+def load_scorer(kind: str) -> Scorer:
+    """loads the cross-encoder on first use (a second or two, ~100 MB for MiniLM) and keeps it."""
+    from sentence_transformers import CrossEncoder
+
+    model = CrossEncoder(model_path(kind), device=_device(), max_length=settings.rerank_max_length)
+
+    def score(query: str, passages: Sequence[str]) -> list[float]:
+        return [float(s) for s in model.predict([(query, p) for p in passages], batch_size=16, show_progress_bar=False)]
+
+    return score
