@@ -1,0 +1,49 @@
+{
+ "base_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+ "device": "cpu",
+ "seed": 7,
+ "config": {
+  "epochs": 4,
+  "batch_size": 16,
+  "lr": 3e-05,
+  "max_length": 384,
+  "loss": "bce_with_logits",
+  "optimizer": "adamw",
+  "warmup": 0.1
+ },
+ "data": {
+  "train_queries": 177,
+  "train_pairs": 876,
+  "val_queries": 23
+ },
+ "val_mrr_base": 0.9167,
+ "val_mrr_best": 0.9493,
+ "best_epoch": 4,
+ "history": [
+  {
+   "epoch": 0,
+   "val_mrr": 0.9167
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.5344,
+   "val_mrr": 0.9203
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.3366,
+   "val_mrr": 0.9275
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.2805,
+   "val_mrr": 0.9275
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.2427,
+   "val_mrr": 0.9493
+  }
+ ],
+ "train_seconds": 532
+}
