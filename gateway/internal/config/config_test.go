@@ -43,3 +43,18 @@ func TestShortSecretAndBadNumberRejected(t *testing.T) {
 		t.Fatal("bad number accepted")
 	}
 }
+
+func TestCookieSecureDefaultsFollowEnv(t *testing.T) {
+	secret := strings.Repeat("s", 32)
+	prod, err := Load(env(map[string]string{"GATEWAY_ENV": "prod", "JWT_SECRET": secret}), quiet)
+	if err != nil || !prod.CookieSecure {
+		t.Fatalf("prod should default to a Secure cookie: %v %+v", err, prod)
+	}
+	off, _ := Load(env(map[string]string{"GATEWAY_ENV": "prod", "JWT_SECRET": secret, "COOKIE_SECURE": "false"}), quiet)
+	if off.CookieSecure {
+		t.Fatal("COOKIE_SECURE=false should win")
+	}
+	if dev, _ := Load(env(nil), quiet); dev.CookieSecure {
+		t.Fatal("dev should not default to Secure")
+	}
+}

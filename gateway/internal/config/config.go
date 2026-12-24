@@ -63,7 +63,8 @@ func Load(getenv func(string) string, log *slog.Logger) (Config, error) {
 		TokenTTL:    24 * time.Hour,
 		TrustProxy:  str("TRUST_PROXY", "false") == "true",
 	}
-	c.CookieSecure = str("COOKIE_SECURE", "false") == "true"
+	// in prod the session cookie is Secure unless COOKIE_SECURE=false says otherwise
+	c.CookieSecure = str("COOKIE_SECURE", strconv.FormatBool(c.Env == "prod")) == "true"
 
 	mb, err := num("MAX_UPLOAD_MB", 25)
 	if err != nil {
