@@ -9,6 +9,8 @@ from agent import deps
 from agent.app import create_app
 from rag.answer import Usage
 from rag.config import settings
+from rag.llm import ToolCall, Turn
+from fakes import ScriptedLLM
 from rag.retrieve import Hit
 
 USER = uuid4()
@@ -98,6 +100,7 @@ def env():
     e = type("Env", (), {})()
     e.repo, e.blob, e.queue, e.traces = FakeRepo(), FakeBlob(), FakeQueue(), []
     e.hits = [HIT]
+    e.llm = None
     e.stream = lambda q, hits: iter(["It cut error ", "by 45% [1].", Usage("fake", "stop", 120, 9)])
 
     def make_trace(user_id, question):
@@ -110,6 +113,7 @@ def env():
     app.dependency_overrides[deps.get_retriever] = lambda: lambda user_id, q, k: e.hits
     app.dependency_overrides[deps.get_streamer] = lambda: lambda q, hits: e.stream(q, hits)
     app.dependency_overrides[deps.get_tracer] = lambda: make_trace
+    app.dependency_overrides[deps.get_llm] = lambda: e.llm
     e.client = TestClient(app)
     return e
 
@@ -184,7 +188,7 @@ def test_user_header_defaults_to_dev_user(env):
 
 
 def test_query_streams_sources_tokens_done(env):
-    res = env.client.post("/query", json={"question": "how much?"})
+    res = env.client.post("/query", json={"question": "how much?", "mode": "simple"})
     assert res.headers["content-type"].startswith("text/event-stream")
     events = parse_events(res.text)
     assert [name for name, _ in events] == ["sources", "token", "token", "done"]
@@ -204,7 +208,7 @@ def test_query_emits_error_event_on_failure(env):
         raise RuntimeError("model fell over")
 
     env.stream = broken
-    events = parse_events(env.client.post("/query", json={"question": "q"}).text)
+    events = parse_events(env.client.post("/query", json={"question": "q", "mode": "simple"}).text)
     assert [n for n, _ in events] == ["sources", "token", "error"]
     assert events[-1][1]["message"] == "model fell over"
     assert env.traces[0].status == "failed"
@@ -212,11 +216,31 @@ def test_query_emits_error_event_on_failure(env):
 
 def test_query_without_ready_documents(env):
     env.hits = []
-    events = parse_events(env.client.post("/query", json={"question": "q"}).text)
+    events = parse_events(env.client.post("/query", json={"question": "q", "mode": "simple"}).text)
     assert [n for n, _ in events] == ["sources", "token", "done"]
     assert events[0][1]["sources"] == []
 
 
 def test_query_validates_body(env):
     assert env.client.post("/query", json={"question": ""}).status_code == 422
-    assert env.client.post("/query", json={"question": "q", "k": 0}).status_code == 422
+    assert env.client.post("/query", json={"question": "q", "k": 0, "mode": "simple"}).status_code == 422
+
+
+def test_query_rejects_unknown_mode(env):
+    assert env.client.post("/query", json={"question": "q", "mode": "swarm"}).status_code == 422
+
+
+def test_query_agent_mode_streams_steps_sources_tokens_done(env):
+    env.llm = ScriptedLLM(plans=['{"queries": ["error reduction"]}'], turns=[
+        Turn(calls=[ToolCall("1", "search_documents", {"query": "error reduction"})]), Turn()],
+        verdicts=['{"ok": true, "problems": [], "missing_queries": []}'])
+    events = parse_events(env.client.post("/query", json={"question": "how much?"}).text)
+    names = [n for n, _ in events]
+    assert names[0] == "step" and names[-1] == "done"
+    assert names.index("sources") < names.index("token")
+    roles = [(d["role"], d["status"]) for n, d in events if n == "step"]
+    assert roles == [("planner", "start"), ("planner", "done"), ("search", "start"), ("search", "done"),
+                     ("writer", "start"), ("writer", "done"), ("critic", "start"), ("critic", "done")]
+    done = events[-1][1]
+    assert done["cited"] == [1] and done["revised"] is False and done["steps"] == 4
+    assert env.traces[0].steps == ["planner", "search", "writer", "critic"] and env.traces[0].status == "done"

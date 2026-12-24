@@ -1,9 +1,12 @@
 """POST /query: retrieve, then stream the answer as server-sent events.
 
-events: sources -> token (many) -> done, or error at any point."""
+mode "simple": sources -> token (many) -> done, or error at any point.
+mode "agent" (default): step events from the planner/researcher/writer/critic loop are interleaved:
+step (many) -> sources -> step/token (many) -> [sources again] -> done."""
 
 import time
 from collections.abc import Iterator
+from typing import Literal
 
 import anthropic
 import ollama
@@ -11,9 +14,10 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from agent.deps import current_email, get_repo, get_retriever, get_streamer, get_tracer
+from agent.deps import current_email, get_llm, get_repo, get_retriever, get_streamer, get_tracer
 from agent.sse import sse
 from rag.answer import Usage
+from rag.agentloop import Finished, Sources, Step, Token, run_agent
 from rag.cite import cited_numbers
 from rag.config import settings
 
@@ -25,6 +29,7 @@ NO_DOCUMENTS = "There are no processed documents to search yet. Upload a PDF and
 class QueryRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     k: int | None = Field(default=None, ge=1, le=20)
+    mode: Literal["agent", "simple"] = "agent"
 
 
 def friendly_error(exc: Exception) -> str:
@@ -94,6 +99,39 @@ def event_stream(question: str, k: int, user_id, retrieve, stream, make_trace) -
             trace.finish("failed")
 
 
+def agent_stream(question: str, user_id, retrieve, stream, llm, make_trace) -> Iterator[str]:
+    trace = make_trace(user_id, question)
+    started = time.perf_counter()
+    ms = lambda: round((time.perf_counter() - started) * 1000)  # noqa: E731
+    try:
+        finished = None
+        for ev in run_agent(question, llm=llm, search=lambda q, k: retrieve(user_id, q, k), stream=stream, trace=trace):
+            if isinstance(ev, Step):
+                yield sse("step", {"id": ev.id, "role": ev.role, "status": ev.status, "detail": ev.detail, "ms": ev.ms})
+            elif isinstance(ev, Sources):
+                yield sse("sources", {"sources": [source_payload(n, h) for n, h in enumerate(ev.hits, start=1)]})
+            elif isinstance(ev, Token):
+                yield sse("token", {"text": ev.text})
+            elif isinstance(ev, Finished):
+                finished = ev
+        text, hits = finished.text, finished.hits
+        if not hits and not text:
+            text = NO_DOCUMENTS
+            yield sse("token", {"text": text})
+        cited = cited_numbers(text, len(hits))
+        trace.finish("done", text, [hits[n - 1].chunk_id for n in cited], finished.usage_in + finished.usage_out)
+        yield sse("done", {
+            "cited": cited, "tokens_in": finished.usage_in, "tokens_out": finished.usage_out, "latency_ms": ms(),
+            "run_id": str(trace.run_id) if trace.run_id else None, "steps": finished.steps,
+            "revised": finished.revised, "llm_calls": finished.llm_calls,
+        })
+    except Exception as exc:
+        yield sse("error", {"message": friendly_error(exc)})
+    finally:
+        if not trace.finished:
+            trace.finish("failed")
+
+
 @router.post("/query")
 def query(
     body: QueryRequest,
@@ -101,11 +139,16 @@ def query(
     repo=Depends(get_repo),
     retrieve=Depends(get_retriever),
     stream=Depends(get_streamer),
+    llm=Depends(get_llm),
     make_trace=Depends(get_tracer),
 ):
     user_id = repo.user_id(email)
+    if body.mode == "agent":
+        events = agent_stream(body.question, user_id, retrieve, stream, llm, make_trace)
+    else:
+        events = event_stream(body.question, body.k or settings.top_k, user_id, retrieve, stream, make_trace)
     return StreamingResponse(
-        event_stream(body.question, body.k or settings.top_k, user_id, retrieve, stream, make_trace),
+        events,
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

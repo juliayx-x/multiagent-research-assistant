@@ -13,6 +13,7 @@ from rag.blob import BlobStore
 from rag.config import settings
 from rag.db import connect
 from rag.jobs import JobQueue
+from rag.llm import LLM, make_llm
 from rag.retrieve import Hit, search
 from rag.trace import Trace
 
@@ -55,3 +56,7 @@ def get_streamer() -> Streamer:
 
 def get_tracer() -> Tracer:
     return lambda user_id, question: Trace(user_id, question, tag="api")
+
+
+def get_llm() -> LLM:
+    return make_llm()
