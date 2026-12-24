@@ -89,7 +89,8 @@ Actions, deploy, Run workflow. It creates the registry and data services, builds
 ```bash
 RG=rag-rg
 # 1. registry and data services only
-az deployment group create -g $RG -f infra/main.bicep -p infra/main.bicepparam -p deployApps=false
+SECRETS="jwtSecret=$JWT_SECRET postgresAdminPassword=$POSTGRES_ADMIN_PASSWORD"
+az deployment group create -g $RG -f infra/main.bicep -p $SECRETS deployApps=false
 ACR=$(az acr list -g $RG --query '[0].name' -o tsv)
 
 # 2. images (az acr build needs no local docker)
@@ -100,7 +101,7 @@ az acr build -r $ACR -t rag-agent:$TAG -f agent/Dockerfile .
 az acr build -r $ACR -t rag-ollama:$TAG ollama
 
 # 3. apps
-az deployment group create -g $RG -f infra/main.bicep -p infra/main.bicepparam -p imageTag=$TAG
+az deployment group create -g $RG -f infra/main.bicep -p $SECRETS imageTag=$TAG
 
 # 4. schema
 az containerapp job start -n rag-migrate -g $RG
@@ -110,11 +111,11 @@ az containerapp job execution list -n rag-migrate -g $RG -o table
 az deployment group show -g $RG -n main --query properties.outputs.webUrl.value -o tsv
 ```
 
-(`rag-migrate` is `<namePrefix>-migrate`.) Register an account in the page, upload a PDF, ask a question. With the CPU model the first answer can take minutes.
+(`infra/main.bicepparam` is the same thing as a file, for `az deployment group create -p infra/main.bicepparam` on its own; `rag-migrate` is `<namePrefix>-migrate`.) Register an account in the page, upload a PDF, ask a question. With the CPU model the first answer can take minutes.
 
 ### switching the llm to claude
 
-Add `ANTHROPIC_API_KEY` to the environment (or the GitHub secret) and redeploy with `-p llmBackend=anthropic`. The ollama app is not deployed, which saves the largest line in the cost table. The key goes into Key Vault and is read by the agent and the worker only.
+Add `ANTHROPIC_API_KEY` to the environment (or the GitHub secret) and redeploy with `llmBackend=anthropic anthropicApiKey=$ANTHROPIC_API_KEY` added to the parameters. The ollama app is not deployed, which saves the largest line in the cost table. The key goes into Key Vault and is read by the agent and the worker only.
 
 ### update, roll back, tear down
 
