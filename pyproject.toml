@@ -5,6 +5,7 @@ description = "multi-agent research assistant over your own documents"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "anthropic>=2.23.0",
+    "azure-identity>=1.25.0",
     "azure-storage-blob>=12.31.1",
     "fastapi>=0.168.4",
     "numpy>=2.5.5",

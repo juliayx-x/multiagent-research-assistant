@@ -42,6 +42,7 @@ class Settings:
     docs_dir: Path
     redis_url: str
     blob_connection_string: str
+    blob_account_url: str  # set in azure: blob access by managed identity instead of a connection string
     blob_container: str
     max_upload_mb: int
     retrieval_mode: str  # "vector" or "hybrid"
@@ -72,6 +73,7 @@ def load() -> Settings:
         docs_dir=ROOT / os.getenv("DOCS_DIR", "data/docs"),
         redis_url=os.getenv("REDIS_URL", "redis://localhost:6379/0"),
         blob_connection_string=os.getenv("AZURE_STORAGE_CONNECTION_STRING", AZURITE_CONNECTION_STRING),
+        blob_account_url=os.getenv("AZURE_STORAGE_ACCOUNT_URL", ""),
         blob_container=os.getenv("BLOB_CONTAINER", "uploads"),
         max_upload_mb=int(os.getenv("MAX_UPLOAD_MB", "25")),
         retrieval_mode=os.getenv("RETRIEVAL_MODE", "hybrid").lower(),
