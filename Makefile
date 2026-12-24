@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-agent eval-retrieval eval-compare api worker gateway gateway-test web web-test
+.PHONY: reranker-data reranker-train up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-agent eval-retrieval eval-compare api worker gateway gateway-test web web-test
 
 up:
 	docker compose up -d --wait
@@ -65,6 +65,13 @@ eval-retrieval:
 
 eval-compare:
 	uv run eval/compare.py
+
+# phase 6: build the reranker training set (slow: the local model writes ~400 queries), then fine-tune
+reranker-data:
+	uv run python -m ml.reranker.build_dataset
+
+reranker-train:
+	uv run python -m ml.reranker.train
 
 # phase 4 app: run each in its own terminal, then open http://localhost:5173
 # the agent is internal: it listens on loopback only and the gateway is the way in
