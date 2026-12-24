@@ -1,4 +1,4 @@
-.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-retrieval eval-compare api worker gateway gateway-test web web-test
+.PHONY: up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-agent eval-retrieval eval-compare api worker gateway gateway-test web web-test
 
 up:
 	docker compose up -d --wait
@@ -54,6 +54,10 @@ eval-split:
 # full dev run: retrieval + answers + llm judge (about half an hour with the local model)
 eval:
 	uv run eval/run.py
+
+# the agent loop (planner, searches, writer, critic) instead of one search; much slower
+eval-agent:
+	uv run eval/run.py --config agent --mode agent
 
 eval-retrieval:
 	uv run eval/run.py --retrieval-only --split dev

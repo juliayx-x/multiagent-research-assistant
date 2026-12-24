@@ -12,7 +12,7 @@ COLUMNS = [
     ("hit@1", "hit@1"), ("hit@3", "hit@3"), ("hit@5", "hit@5"), ("hit@10", "hit@10"), ("mrr@10", "mrr"),
     ("doc_hit@5", "doc@5"), ("citation_valid", "cite-ok"), ("cites_gold", "cites-gold"), ("correct", "correct"),
     ("false_refusal", "false-ref"), ("refusal_on_unanswerable", "refuse-un"), ("latency_p50_s", "p50 s"),
-    ("latency_p95_s", "p95 s"),
+    ("latency_p95_s", "p95 s"), ("mean_llm_calls", "llm calls"),
 ]
 
 

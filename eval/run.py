@@ -4,6 +4,7 @@ usage:
   uv run eval/run.py                          # dev split, full run (retrieval + answers + judge)
   uv run eval/run.py --retrieval-only --split test
   uv run eval/run.py --config reranker --limit 10 -k 5
+  uv run eval/run.py --config agent --mode agent   # planner/researcher/writer/critic loop instead of one search
 writes eval/results/<config>-<split>.json (retrieval-only runs: <config>-<split>-retrieval.json)
 and a row in the eval_results table.
 """
@@ -15,11 +16,13 @@ import time
 
 from psycopg.types.json import Jsonb
 
-from rag.answer import answer
+from rag.agentloop import Finished, run_agent
+from rag.answer import answer, stream_answer
 from rag.config import ROOT, settings
 from rag.db import connect
 from rag.evalset import Question, load_questions
 from rag.judge import judge
+from rag.llm import make_llm
 from rag.metrics import (
     abstained, average_rows, citation_valid, cites_gold, mean, percentile, relevance_flags, retrieval_row,
 )
@@ -30,6 +33,34 @@ from rag.trace import Trace
 
 RESULTS = ROOT / "eval" / "results"
 MAX_K = 10  # always retrieve 10 so hit@10 and mrr@10 can be computed; answers use the top k
+
+
+def run_one_agent(conn, user_id, q: Question, config: str, retrieval_only: bool) -> dict:
+    """agent mode: the loop picks its own searches; retrieval is scored on the final numbered sources."""
+    trace = Trace(user_id, q.question, tag=f"eval:{config}")
+    row: dict = {"id": q.id, "question": q.question, "answerable": q.answerable, "doc": q.doc}
+    t0 = time.perf_counter()
+    fin: Finished | None = None
+    for ev in run_agent(q.question, llm=make_llm(), search=lambda query, kk: search(conn, user_id, query, k=kk),
+                        stream=stream_answer, trace=trace):
+        if isinstance(ev, Finished):
+            fin = ev
+    row["latency_ms"] = round((time.perf_counter() - t0) * 1000)
+    used = fin.hits
+    flags = relevance_flags(q, used)
+    row["hits"] = [{"doc": h.doc_id, "pages": [h.page_start, h.page_end], "relevant": f} for h, f in zip(used, flags)]
+    if q.answerable:
+        row["retrieval"] = retrieval_row(q, used)
+    text = fin.text
+    ans_tokens = dict(input_tokens=fin.usage_in, output_tokens=fin.usage_out)
+    row.update(answer=text, refused=False, abstained=abstained(text, False), llm_calls=fin.llm_calls,
+               steps=fin.steps, revised=fin.revised, n_sources=len(used), **ans_tokens)
+    if q.answerable:
+        row["citation_valid"] = citation_valid(text, len(used))
+        row["cites_gold"] = cites_gold(text, flags)
+        row["judge"] = judge(q.question, q.answer, text)
+    trace.finish("done", text, [h.chunk_id for _, h in cited_sources(text, used)], fin.usage_in + fin.usage_out)
+    return row
 
 
 def run_one(conn, user_id, q: Question, k: int, config: str, retrieval_only: bool) -> dict:
@@ -52,7 +83,7 @@ def run_one(conn, user_id, q: Question, k: int, config: str, retrieval_only: boo
     ans = answer(q.question, used)
     gen_ms = round((time.perf_counter() - t1) * 1000)
     row.update(
-        answer=ans.text, refused=ans.refused, abstained=abstained(ans.text, ans.refused),
+        llm_calls=1, answer=ans.text, refused=ans.refused, abstained=abstained(ans.text, ans.refused),
         latency_ms=row["retrieve_ms"] + gen_ms, input_tokens=ans.input_tokens, output_tokens=ans.output_tokens,
     )
     trace.step("writer", {"model": ans.model, "n_sources": len(used)}, {"text": ans.text}, gen_ms,
@@ -82,6 +113,7 @@ def summarize(rows: list[dict], retrieval_only: bool) -> dict:
     m["refusal_on_unanswerable"] = mean([r["abstained"] for r in unans if "abstained" in r])
     m["latency_p50_s"] = (percentile([r["latency_ms"] for r in full], 50) or 0) / 1000
     m["latency_p95_s"] = (percentile([r["latency_ms"] for r in full], 95) or 0) / 1000
+    m["mean_llm_calls"] = mean([r["llm_calls"] for r in full])
     m["mean_input_tokens"] = mean([r["input_tokens"] for r in full])
     m["mean_output_tokens"] = mean([r["output_tokens"] for r in full])
     return {k: round(v, 3) if isinstance(v, float) else v for k, v in m.items()}
@@ -96,10 +128,14 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--config", default="baseline")
+    parser.add_argument("--mode", choices=["simple", "agent"], default="simple",
+                        help="simple: one search + one answer (baseline); agent: the multi-step loop")
     parser.add_argument("--retrieval-only", action="store_true")
     parser.add_argument("--limit", type=int)
     parser.add_argument("-k", type=int, default=settings.top_k, help="chunks given to the model")
     args = parser.parse_args()
+    if args.mode == "agent" and args.retrieval_only:
+        parser.error("--retrieval-only is for simple mode; agent retrieval depends on the answer loop")
 
     questions = load_questions(ROOT / "eval" / "questions" / f"{args.split}.jsonl")
     if args.limit:
@@ -113,7 +149,10 @@ def main() -> int:
         conn.commit()
         for i, q in enumerate(questions, start=1):
             try:
-                row = run_one(conn, user_id, q, args.k, args.config, args.retrieval_only)
+                if args.mode == "agent":
+                    row = run_one_agent(conn, user_id, q, args.config, args.retrieval_only)
+                else:
+                    row = run_one(conn, user_id, q, args.k, args.config, args.retrieval_only)
             except Exception as exc:  # keep going; the row records the error
                 conn.rollback()
                 row = {"id": q.id, "question": q.question, "answerable": q.answerable, "error": str(exc)[:200]}
@@ -122,6 +161,7 @@ def main() -> int:
 
     metrics = summarize(rows, args.retrieval_only)
     metrics["mode"] = "retrieval-only" if args.retrieval_only else "full"
+    metrics["pipeline"] = args.mode
     metrics["k"] = args.k
     metrics["model"] = settings.ollama_model if settings.llm_backend == "ollama" else settings.llm_model
     metrics["run_seconds"] = round(time.perf_counter() - started)
