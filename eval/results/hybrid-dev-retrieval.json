@@ -1,0 +1,4918 @@
+{
+ "config": "hybrid",
+ "split": "dev",
+ "metrics": {
+  "n_questions": 51,
+  "n_answerable": 44,
+  "n_unanswerable": 7,
+  "n_errors": 0,
+  "hit@1": 0.636,
+  "hit@3": 0.841,
+  "hit@5": 0.932,
+  "hit@10": 0.932,
+  "mrr@10": 0.753,
+  "doc_hit@5": 0.977,
+  "retrieve_ms_p50": 44,
+  "retrieve_ms_p95": 89,
+  "mode": "retrieval-only",
+  "pipeline": "simple",
+  "k": 5,
+  "retrieval_mode": "hybrid",
+  "reranker": "none",
+  "model": "qwen3:8b",
+  "run_seconds": 6
+ },
+ "rows": [
+  {
+   "id": "g-20060052412-0",
+   "question": "What was the date when the Autonomous Airborne Refueling Demonstration (AARD) successfully plugged the basket in 2 out of 6 attempts?",
+   "answerable": true,
+   "doc": "20060052412",
+   "retrieve_ms": 3069,
+   "hits": [
+    {
+     "doc": "20060052412",
+     "pages": [
+      1,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160006499",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      1,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      3,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      7,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      7,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      18,
+      18
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160006499",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20060052412-1",
+   "question": "What was the first flight date of the F-15B with Quiet Spike Retracted?",
+   "answerable": true,
+   "doc": "20060052412",
+   "retrieve_ms": 34,
+   "hits": [
+    {
+     "doc": "20060052412",
+     "pages": [
+      4,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      29,
+      35
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      7,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      3,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      11,
+      11
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20070009831-3",
+   "question": "What was the data rate improvement expected from the use of 802.11g technology?",
+   "answerable": true,
+   "doc": "20070009831",
+   "retrieve_ms": 33,
+   "hits": [
+    {
+     "doc": "20070009831",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.25,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20070021748-1",
+   "question": "What was the name of the test platform used in the NASA Flying Controls Testbed (FLiC) project?",
+   "answerable": true,
+   "doc": "20070021748",
+   "retrieve_ms": 36,
+   "hits": [
+    {
+     "doc": "20070021748",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      7,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20140010615",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      3,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20080014796-0",
+   "question": "What was the result of the C-20A Precision Autopilot test in terms of flying within a 10 meter tube?",
+   "answerable": true,
+   "doc": "20080014796",
+   "retrieve_ms": 32,
+   "hits": [
+    {
+     "doc": "20070021748",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      3,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080014796",
+     "pages": [
+      1,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060052412",
+     "pages": [
+      4,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.2,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20080014796-1",
+   "question": "What is the name of the aircraft that has a 2.5 m infrared telescope?",
+   "answerable": true,
+   "doc": "20080014796",
+   "retrieve_ms": 31,
+   "hits": [
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070026136",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070026136",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070026136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "doc_hit@5": 0.0
+   }
+  },
+  {
+   "id": "g-20120016700-2",
+   "question": "What was the main challenge in acquiring successful research data in Phase-III?",
+   "answerable": true,
+   "doc": "20120016700",
+   "retrieve_ms": 28,
+   "hits": [
+    {
+     "doc": "20120016700",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": true
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20120016700-4",
+   "question": "What is the name of the hardware component introduced in Phase-IV to switch between uplinked Internal Pilot commands and another servo command source?",
+   "answerable": true,
+   "doc": "20120016700",
+   "retrieve_ms": 36,
+   "hits": [
+    {
+     "doc": "20120016700",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20120016700-6",
+   "question": "What was the weight of the final T-2 aircraft including fuel at take-off?",
+   "answerable": true,
+   "doc": "20120016700",
+   "retrieve_ms": 29,
+   "hits": [
+    {
+     "doc": "20120016700",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20160010139-3",
+   "question": "What type of propellers do the tested vehicles have?",
+   "answerable": true,
+   "doc": "20160010139",
+   "retrieve_ms": 26,
+   "hits": [
+    {
+     "doc": "20160010139",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      13,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20160010139-10",
+   "question": "What is the maximum A-weighted sound pressure level (LAmax) for a quadcopter flyover at 6 m AGL?",
+   "answerable": true,
+   "doc": "20160010139",
+   "retrieve_ms": 37,
+   "hits": [
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      7,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20170005466-1",
+   "question": "What is the cruise speed of the SR22 aircraft?",
+   "answerable": true,
+   "doc": "20170005466",
+   "retrieve_ms": 26,
+   "hits": [
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      14,
+      15
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070026136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20170005466-9",
+   "question": "What is the name of the computer monitor used by the Research Systems Operator?",
+   "answerable": true,
+   "doc": "20170005466",
+   "retrieve_ms": 35,
+   "hits": [
+    {
+     "doc": "20160009120",
+     "pages": [
+      13,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      15,
+      16
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070026136",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20170005466-11",
+   "question": "What was the minimum altitude required for the aircraft to engage the modified autopilot or autothrottle?",
+   "answerable": true,
+   "doc": "20170005466",
+   "retrieve_ms": 32,
+   "hits": [
+    {
+     "doc": "20160009120",
+     "pages": [
+      14,
+      15
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      3,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.3333333333333333,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20170009832-10",
+   "question": "What is the range of cross wind speed used in the trajectory prediction scenarios?",
+   "answerable": true,
+   "doc": "20170009832",
+   "retrieve_ms": 34,
+   "hits": [
+    {
+     "doc": "20170009832",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      6,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20180007770-9",
+   "question": "What is the name of the controller used in the acoustic system?",
+   "answerable": true,
+   "doc": "20180007770",
+   "retrieve_ms": 34,
+   "hits": [
+    {
+     "doc": "20180007770",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20180007770-11",
+   "question": "What is the maximum flight speed of the GL-10 vehicle?",
+   "answerable": true,
+   "doc": "20180007770",
+   "retrieve_ms": 30,
+   "hits": [
+    {
+     "doc": "20180007770",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20190000886-5",
+   "question": "What is the maximum rotation rate of the propellers in the GL-10 vehicle?",
+   "answerable": true,
+   "doc": "20190000886",
+   "retrieve_ms": 34,
+   "hits": [
+    {
+     "doc": "20190000886",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      9,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      13,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      16,
+      17
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20190000886-7",
+   "question": "What is the name of the module used to estimate the acoustic signature of a single propeller?",
+   "answerable": true,
+   "doc": "20190000886",
+   "retrieve_ms": 36,
+   "hits": [
+    {
+     "doc": "20190000886",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      14,
+      15
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      16,
+      17
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20200002566-10",
+   "question": "What is the blade passage frequency (BPF) of the rotor during all tests?",
+   "answerable": true,
+   "doc": "20200002566",
+   "retrieve_ms": 36,
+   "hits": [
+    {
+     "doc": "20200002566",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      4,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20200002566-15",
+   "question": "What is the electrical power required to operate the loudspeaker?",
+   "answerable": true,
+   "doc": "20200002566",
+   "retrieve_ms": 34,
+   "hits": [
+    {
+     "doc": "20180007770",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20140010615",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20220017483-4",
+   "question": "What was the ground speed of the UAV during Flt 41?",
+   "answerable": true,
+   "doc": "20220017483",
+   "retrieve_ms": 32,
+   "hits": [
+    {
+     "doc": "20220017483",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      21,
+      22
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070026136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20220018657-3",
+   "question": "What is the name of the GCS software developed by NASA to support remote sUAS operations and conduct human factors research?",
+   "answerable": true,
+   "doc": "20220018657",
+   "retrieve_ms": 45,
+   "hits": [
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070026136",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      13,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      14,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20220018657-13",
+   "question": "What did participants say about the MPATH GCS interface familiarity?",
+   "answerable": true,
+   "doc": "20220018657",
+   "retrieve_ms": 29,
+   "hits": [
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      6,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      19,
+      20
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.3333333333333333,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20220018657-16",
+   "question": "What was the feedback regarding the prototype 3D display's usefulness for visualizing aircraft positions?",
+   "answerable": true,
+   "doc": "20220018657",
+   "retrieve_ms": 46,
+   "hits": [
+    {
+     "doc": "20220018657",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      16,
+      16
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20230007262-10",
+   "question": "What was the median vibration level for flight F3?",
+   "answerable": true,
+   "doc": "20230007262",
+   "retrieve_ms": 33,
+   "hits": [
+    {
+     "doc": "20230007262",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      11,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      4,
+      6
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-19950014114-7",
+   "question": "What is the conversion efficiency of the ultrathin 16 V EML GaAs solar cell?",
+   "answerable": true,
+   "doc": "19950014114",
+   "retrieve_ms": 39,
+   "hits": [
+    {
+     "doc": "19950014114",
+     "pages": [
+      9,
+      11
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      7,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-19950014114-9",
+   "question": "What is the maximum percentage of sunlight that can be captured by the transparent film bifacial solar cells?",
+   "answerable": true,
+   "doc": "19950014114",
+   "retrieve_ms": 44,
+   "hits": [
+    {
+     "doc": "19950014114",
+     "pages": [
+      9,
+      11
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      7,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20070009831-10",
+   "question": "What data rate was achieved using IEEE 802.11g bridge technology in preliminary tests?",
+   "answerable": true,
+   "doc": "20070009831",
+   "retrieve_ms": 57,
+   "hits": [
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20070021748-4",
+   "question": "What was the first flight of J-FLiC with autopilot engagement date?",
+   "answerable": true,
+   "doc": "20070021748",
+   "retrieve_ms": 53,
+   "hits": [
+    {
+     "doc": "20070021748",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      3,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      7,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      29,
+      35
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060052412",
+     "pages": [
+      4,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20070021748-7",
+   "question": "What was the maximum speed achieved during the sustained full-power run in the August 2006 flights?",
+   "answerable": true,
+   "doc": "20070021748",
+   "retrieve_ms": 60,
+   "hits": [
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060052412",
+     "pages": [
+      4,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060052412",
+     "pages": [
+      1,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.25,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20120016700-1",
+   "question": "What is the name of the system that receives telemetry data during Phase-III operations?",
+   "answerable": true,
+   "doc": "20120016700",
+   "retrieve_ms": 66,
+   "hits": [
+    {
+     "doc": "20120016700",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      16,
+      17
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      34,
+      34
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20120016700-5",
+   "question": "What was the name of the second unit that enabled the transition into Phase-IV operations?",
+   "answerable": true,
+   "doc": "20120016700",
+   "retrieve_ms": 72,
+   "hits": [
+    {
+     "doc": "20120016700",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      25,
+      25
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20160010139-5",
+   "question": "What was the sampling rate used to digitize the microphone responses?",
+   "answerable": true,
+   "doc": "20160010139",
+   "retrieve_ms": 71,
+   "hits": [
+    {
+     "doc": "20200002566",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      46,
+      50
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20160010139-8",
+   "question": "What was the altitude of the hexcopter during its \ufb02yover?",
+   "answerable": true,
+   "doc": "20160010139",
+   "retrieve_ms": 67,
+   "hits": [
+    {
+     "doc": "20160010139",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      41,
+      46
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20170000461-13",
+   "question": "What is the product of inertia for the PRANDTL-D aircraft?",
+   "answerable": true,
+   "doc": "20170000461",
+   "retrieve_ms": 81,
+   "hits": [
+    {
+     "doc": "20170000461",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": true
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20170005466-5",
+   "question": "What was the name of the company that pioneered the use of the Globalstar satellite system to pass ADS-B data from aircraft to the ground?",
+   "answerable": true,
+   "doc": "20170005466",
+   "retrieve_ms": 131,
+   "hits": [
+    {
+     "doc": "20170005466",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20170005466-13",
+   "question": "What was the maximum distance the aircraft flew from Langley during the range test?",
+   "answerable": true,
+   "doc": "20170005466",
+   "retrieve_ms": 88,
+   "hits": [
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20180007770-10",
+   "question": "What are the tuned values of Kp and Ki in the acoustic controller?",
+   "answerable": true,
+   "doc": "20180007770",
+   "retrieve_ms": 89,
+   "hits": [
+    {
+     "doc": "20180007770",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      7,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20200002566-0",
+   "question": "What is the diameter of the rotor used in the tests?",
+   "answerable": true,
+   "doc": "20200002566",
+   "retrieve_ms": 63,
+   "hits": [
+    {
+     "doc": "20200002566",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170000461",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.25,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20200002566-6",
+   "question": "What is the separation distance between the microphones and rotor hub in the test?",
+   "answerable": true,
+   "doc": "20200002566",
+   "retrieve_ms": 71,
+   "hits": [
+    {
+     "doc": "20200002566",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20220017483-3",
+   "question": "What type of UAV was used in the flight experiments conducted at NASA Langley Research Center?",
+   "answerable": true,
+   "doc": "20220017483",
+   "retrieve_ms": 82,
+   "hits": [
+    {
+     "doc": "20230007262",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160006499",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20230007262-12",
+   "question": "What is the data rate at which the vibration signal is acquired in the Notre Dame dataset?",
+   "answerable": true,
+   "doc": "20230007262",
+   "retrieve_ms": 72,
+   "hits": [
+    {
+     "doc": "20230007262",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "g-20230007262-14",
+   "question": "What is the optimal number of clusters determined from the training data set?",
+   "answerable": true,
+   "doc": "20230007262",
+   "retrieve_ms": 61,
+   "hits": [
+    {
+     "doc": "20230007262",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160006499",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   }
+  },
+  {
+   "id": "m-06",
+   "question": "Which FAA regulation number governs commercial small UAS operations?",
+   "answerable": false,
+   "doc": "",
+   "retrieve_ms": 59,
+   "hits": [
+    {
+     "doc": "20160009120",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      18,
+      18
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      14,
+      15
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "m-08",
+   "question": "How many rotors does the Amazon Prime Air delivery drone have?",
+   "answerable": false,
+   "doc": "",
+   "retrieve_ms": 48,
+   "hits": [
+    {
+     "doc": "20190002633",
+     "pages": [
+      41,
+      42
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      26,
+      27
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      44,
+      45
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      17,
+      18
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      43,
+      43
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      31,
+      32
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      39,
+      41
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      37,
+      38
+     ],
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "m-03",
+   "question": "What PID gains were used for the roll axis of the Kestrel autopilot?",
+   "answerable": false,
+   "doc": "",
+   "retrieve_ms": 59,
+   "hits": [
+    {
+     "doc": "20070021748",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20050220693",
+     "pages": [
+      3,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      46,
+      50
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      16,
+      16
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      10,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      26,
+      29
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20140010615",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "m-05",
+   "question": "What is the cost per flight hour of the Global Hawk?",
+   "answerable": false,
+   "doc": "",
+   "retrieve_ms": 43,
+   "hits": [
+    {
+     "doc": "20230007262",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      43,
+      44
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "m-04",
+   "question": "Which GPS receiver model is used on the Boeing ScanEagle?",
+   "answerable": false,
+   "doc": "",
+   "retrieve_ms": 49,
+   "hits": [
+    {
+     "doc": "20180007770",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      16,
+      16
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      13,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "m-07",
+   "question": "What camera resolution does the Zephyr high-altitude pseudo-satellite carry?",
+   "answerable": false,
+   "doc": "",
+   "retrieve_ms": 46,
+   "hits": [
+    {
+     "doc": "20070009831",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160006499",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      13,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070026136",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "m-10",
+   "question": "What LiDAR sensor model was used for terrain following on the Skydio X2?",
+   "answerable": false,
+   "doc": "",
+   "retrieve_ms": 48,
+   "hits": [
+    {
+     "doc": "20180003961",
+     "pages": [
+      16,
+      18
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20140010615",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20140010615",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      29,
+      35
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      24,
+      26
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    }
+   ]
+  }
+ ]
+}
