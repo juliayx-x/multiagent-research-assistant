@@ -3,7 +3,7 @@
 usage:
   uv run eval/run.py                          # dev split, full run (retrieval + answers + judge)
   uv run eval/run.py --retrieval-only --split test
-  uv run eval/run.py --config reranker --limit 10 -k 5
+  uv run eval/run.py --config hybrid-ft --retrieval-mode hybrid --reranker ft --retrieval-only
   uv run eval/run.py --config agent --mode agent   # planner/researcher/writer/critic loop instead of one search
 writes eval/results/<config>-<split>.json (retrieval-only runs: <config>-<split>-retrieval.json)
 and a row in the eval_results table.
@@ -35,13 +35,13 @@ RESULTS = ROOT / "eval" / "results"
 MAX_K = 10  # always retrieve 10 so hit@10 and mrr@10 can be computed; answers use the top k
 
 
-def run_one_agent(conn, user_id, q: Question, config: str, retrieval_only: bool) -> dict:
+def run_one_agent(conn, user_id, q: Question, config: str, retrieval_only: bool, opts: dict) -> dict:
     """agent mode: the loop picks its own searches; retrieval is scored on the final numbered sources."""
     trace = Trace(user_id, q.question, tag=f"eval:{config}")
     row: dict = {"id": q.id, "question": q.question, "answerable": q.answerable, "doc": q.doc}
     t0 = time.perf_counter()
     fin: Finished | None = None
-    for ev in run_agent(q.question, llm=make_llm(), search=lambda query, kk: search(conn, user_id, query, k=kk),
+    for ev in run_agent(q.question, llm=make_llm(), search=lambda query, kk: search(conn, user_id, query, k=kk, **opts),
                         stream=stream_answer, trace=trace):
         if isinstance(ev, Finished):
             fin = ev
@@ -63,11 +63,11 @@ def run_one_agent(conn, user_id, q: Question, config: str, retrieval_only: bool)
     return row
 
 
-def run_one(conn, user_id, q: Question, k: int, config: str, retrieval_only: bool) -> dict:
+def run_one(conn, user_id, q: Question, k: int, config: str, retrieval_only: bool, opts: dict) -> dict:
     trace = Trace(user_id, q.question, tag=f"eval:{config}")
     row: dict = {"id": q.id, "question": q.question, "answerable": q.answerable, "doc": q.doc}
     t0 = time.perf_counter()
-    hits = search(conn, user_id, q.question, k=MAX_K)
+    hits = search(conn, user_id, q.question, k=MAX_K, **opts)
     row["retrieve_ms"] = round((time.perf_counter() - t0) * 1000)
     trace.step("retriever", {"k": MAX_K}, {"chunk_ids": [str(h.chunk_id) for h in hits]}, row["retrieve_ms"])
     flags = relevance_flags(q, hits)
@@ -103,6 +103,9 @@ def summarize(rows: list[dict], retrieval_only: bool) -> dict:
     m: dict = {"n_questions": len(rows), "n_answerable": len(ans_rows), "n_unanswerable": len(unans),
                "n_errors": sum("error" in r for r in rows)}
     m.update({k: round(v, 3) for k, v in average_rows([r["retrieval"] for r in ans_rows]).items()})
+    timed = [r["retrieve_ms"] for r in rows if "retrieve_ms" in r]
+    m["retrieve_ms_p50"] = percentile(timed, 50)  # embed + search + rerank, per query (the first query also loads models)
+    m["retrieve_ms_p95"] = percentile(timed, 95)
     if retrieval_only:
         return m
     full = [r for r in rows if "latency_ms" in r]
@@ -131,6 +134,8 @@ def main() -> int:
     parser.add_argument("--mode", choices=["simple", "agent"], default="simple",
                         help="simple: one search + one answer (baseline); agent: the multi-step loop")
     parser.add_argument("--retrieval-only", action="store_true")
+    parser.add_argument("--retrieval-mode", choices=["vector", "hybrid"], help="default: RETRIEVAL_MODE")
+    parser.add_argument("--reranker", choices=["none", "base", "ft"], help="default: RERANKER")
     parser.add_argument("--limit", type=int)
     parser.add_argument("-k", type=int, default=settings.top_k, help="chunks given to the model")
     args = parser.parse_args()
@@ -142,6 +147,7 @@ def main() -> int:
         # keep the answerable/unanswerable mix when limiting
         questions = questions[:: max(1, len(questions) // args.limit)][: args.limit]
 
+    opts = {"mode": args.retrieval_mode, "reranker": args.reranker}  # None falls back to the settings
     rows = []
     started = time.perf_counter()
     with connect() as conn:
@@ -150,9 +156,9 @@ def main() -> int:
         for i, q in enumerate(questions, start=1):
             try:
                 if args.mode == "agent":
-                    row = run_one_agent(conn, user_id, q, args.config, args.retrieval_only)
+                    row = run_one_agent(conn, user_id, q, args.config, args.retrieval_only, opts)
                 else:
-                    row = run_one(conn, user_id, q, args.k, args.config, args.retrieval_only)
+                    row = run_one(conn, user_id, q, args.k, args.config, args.retrieval_only, opts)
             except Exception as exc:  # keep going; the row records the error
                 conn.rollback()
                 row = {"id": q.id, "question": q.question, "answerable": q.answerable, "error": str(exc)[:200]}
@@ -163,6 +169,8 @@ def main() -> int:
     metrics["mode"] = "retrieval-only" if args.retrieval_only else "full"
     metrics["pipeline"] = args.mode
     metrics["k"] = args.k
+    metrics["retrieval_mode"] = args.retrieval_mode or settings.retrieval_mode
+    metrics["reranker"] = args.reranker or settings.reranker
     metrics["model"] = settings.ollama_model if settings.llm_backend == "ollama" else settings.llm_model
     metrics["run_seconds"] = round(time.perf_counter() - started)
     print(f"\n{args.config} / {args.split} ({metrics['mode']})")
