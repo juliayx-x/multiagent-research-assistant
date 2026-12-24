@@ -1,0 +1,7 @@
+# datasets, checkpoints and trained weights are never committed
+data/
+models/
+checkpoints/
+runs/
+*.pt
+*.safetensors
