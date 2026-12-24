@@ -1,4 +1,4 @@
-.PHONY: reranker-data reranker-train up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-agent eval-retrieval eval-compare api worker gateway gateway-test web web-test
+.PHONY: migrate prod-up prod-down reranker-data reranker-train up down reset logs psql redis check install test docs ingest ask llm eval-gen eval-split eval eval-agent eval-retrieval eval-compare api worker gateway gateway-test web web-test
 
 up:
 	docker compose up -d --wait
@@ -28,6 +28,10 @@ install:
 
 test:
 	uv run pytest -q
+
+# apply db/init/*.sql that have not run yet (records them in schema_migrations)
+migrate:
+	uv run python -m rag.migrate
 
 # download the nasa ntrs document set (30 pdfs) into data/docs/
 docs:
