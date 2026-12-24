@@ -1,0 +1,26 @@
+# the agent image is built from the repo root; keep secrets, data and heavy dirs out of the context
+.git
+.env
+.env.*
+.venv
+venv
+.pytest_cache
+__pycache__
+*.py[cod]
+data
+ml/data
+ml/models
+ml/checkpoints
+ml/runs
+eval
+tests
+scripts
+docs
+web
+gateway
+infra
+node_modules
+**/node_modules
+**/dist
+*.pt
+*.safetensors
