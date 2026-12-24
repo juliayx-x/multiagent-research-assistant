@@ -44,11 +44,14 @@ def model_path(kind: str) -> str:
 @lru_cache(maxsize=2)
 def load_scorer(kind: str) -> Scorer:
     """loads the cross-encoder on first use (a second or two, ~100 MB for MiniLM) and keeps it."""
+    import torch
     from sentence_transformers import CrossEncoder
 
     model = CrossEncoder(model_path(kind), device=device(), max_length=settings.rerank_max_length)
 
     def score(query: str, passages: Sequence[str]) -> list[float]:
-        return [float(s) for s in model.predict([(query, p) for p in passages], batch_size=16, show_progress_bar=False)]
+        scores = model.predict([(query, p) for p in passages], batch_size=16, show_progress_bar=False,
+                               activation_fn=torch.nn.Sigmoid())  # 0-1, shown as match % in the ui
+        return [float(x) for x in scores]
 
     return score
