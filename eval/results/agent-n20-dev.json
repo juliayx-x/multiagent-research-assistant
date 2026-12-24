@@ -1,0 +1,1921 @@
+{
+ "config": "agent-n20",
+ "split": "dev",
+ "metrics": {
+  "n_questions": 20,
+  "n_answerable": 20,
+  "n_unanswerable": 0,
+  "n_errors": 0,
+  "hit@1": 0.6,
+  "hit@3": 0.9,
+  "hit@5": 0.9,
+  "hit@10": 0.9,
+  "mrr@10": 0.742,
+  "doc_hit@5": 0.95,
+  "citation_valid": 0.9,
+  "cites_gold": 0.8,
+  "correct": 0.8,
+  "false_refusal": 0.1,
+  "refusal_on_unanswerable": null,
+  "latency_p50_s": 90.46,
+  "latency_p95_s": 119.73,
+  "mean_llm_calls": 4.45,
+  "mean_input_tokens": 8964.9,
+  "mean_output_tokens": 160.2,
+  "mode": "full",
+  "pipeline": "agent",
+  "k": 5,
+  "model": "qwen3:8b",
+  "run_seconds": 1959
+ },
+ "rows": [
+  {
+   "id": "g-20060052412-0",
+   "question": "What was the date when the Autonomous Airborne Refueling Demonstration (AARD) successfully plugged the basket in 2 out of 6 attempts?",
+   "answerable": true,
+   "doc": "20060052412",
+   "latency_ms": 119730,
+   "hits": [
+    {
+     "doc": "20060052412",
+     "pages": [
+      1,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20080014796",
+     "pages": [
+      5,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060052412",
+     "pages": [
+      4,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      7,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080014796",
+     "pages": [
+      1,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      18,
+      18
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The Autonomous Airborne Refueling Demonstration (AARD) successfully plugged the basket in 2 out of 6 attempts on August 30, 2006 [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8600,
+   "output_tokens": 150,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer correctly states the key fact about the date and the success rate of the AARD."
+   }
+  },
+  {
+   "id": "g-20070009831-3",
+   "question": "What was the data rate improvement expected from the use of 802.11g technology?",
+   "answerable": true,
+   "doc": "20070009831",
+   "latency_ms": 98406,
+   "hits": [
+    {
+     "doc": "20070009831",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      10,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      11,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160006499",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The use of 802.11g technology was expected to improve data rates by about a factor of five compared to 802.11b [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8568,
+   "output_tokens": 148,
+   "citation_valid": true,
+   "cites_gold": false,
+   "judge": {
+    "correct": true,
+    "reason": "Both answers state that the data rate improved by a factor of five."
+   }
+  },
+  {
+   "id": "g-20080014796-0",
+   "question": "What was the result of the C-20A Precision Autopilot test in terms of flying within a 10 meter tube?",
+   "answerable": true,
+   "doc": "20080014796",
+   "latency_ms": 96784,
+   "hits": [
+    {
+     "doc": "20070021748",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20080014796",
+     "pages": [
+      5,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The sources do not mention a C-20A Precision Autopilot test or its results in terms of flying within a 10 meter tube. They discuss UAVs, autopilots, and flight tests but not the specific C-20A Precision Autopilot test.",
+   "refused": false,
+   "abstained": true,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8242,
+   "output_tokens": 211,
+   "citation_valid": false,
+   "cites_gold": false,
+   "judge": {
+    "correct": false,
+    "reason": "The candidate answer does not state the key fact that the C-20A Precision Autopilot flew within a 10 meter tube 90 percent of the time."
+   }
+  },
+  {
+   "id": "g-20120016700-2",
+   "question": "What was the main challenge in acquiring successful research data in Phase-III?",
+   "answerable": true,
+   "doc": "20120016700",
+   "latency_ms": 95528,
+   "hits": [
+    {
+     "doc": "20120016700",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220017483",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      14,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170012497",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      9,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      34,
+      38
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The main challenge in acquiring successful research data in Phase-III was the sensitivity of the External Pilot RC receiver to externally generated electro-magnetic interference (EMI) [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8087,
+   "output_tokens": 138,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer correctly identifies the main challenge as the sensitivity of the External Pilot RC receiver to EMI, matching the gold answer."
+   }
+  },
+  {
+   "id": "g-20120016700-6",
+   "question": "What was the weight of the final T-2 aircraft including fuel at take-off?",
+   "answerable": true,
+   "doc": "20120016700",
+   "latency_ms": 78418,
+   "hits": [
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The final T-2 aircraft weighed approximately 58 lbs., including fuel, at take-off [2].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8701,
+   "output_tokens": 127,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer includes the same key fact as the gold answer."
+   }
+  },
+  {
+   "id": "g-20160010139-10",
+   "question": "What is the maximum A-weighted sound pressure level (LAmax) for a quadcopter flyover at 6 m AGL?",
+   "answerable": true,
+   "doc": "20160010139",
+   "latency_ms": 100865,
+   "hits": [
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      7,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The sources do not explicitly state the maximum A-weighted sound pressure level (LAmax) for a quadcopter flyover at 6 m AGL. They mention that the quadcopter's LAmax was adjusted to 15 m and that the EPNL was around 76 EPNdB [2].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 5,
+   "steps": 7,
+   "revised": true,
+   "n_sources": 8,
+   "input_tokens": 13107,
+   "output_tokens": 344,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": false,
+    "reason": "The candidate answer does not state the maximum A-weighted sound pressure level for a quadcopter flyover at 6 m AGL."
+   }
+  },
+  {
+   "id": "g-20170005466-9",
+   "question": "What is the name of the computer monitor used by the Research Systems Operator?",
+   "answerable": true,
+   "doc": "20170005466",
+   "latency_ms": 67246,
+   "hits": [
+    {
+     "doc": "20060022136",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      13,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      15,
+      16
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "doc_hit@5": 0.0
+   },
+   "answer": "The sources do not mention the name of the computer monitor used by the Research Systems Operator. They describe the functions and systems involved but do not specify monitor models or names.",
+   "refused": false,
+   "abstained": true,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8294,
+   "output_tokens": 119,
+   "citation_valid": false,
+   "cites_gold": false,
+   "judge": {
+    "correct": false,
+    "reason": "The candidate answer states that the name of the monitor is not mentioned, while the gold answer specifies it as a 10.4\u201d computer monitor."
+   }
+  },
+  {
+   "id": "g-20170009832-10",
+   "question": "What is the range of cross wind speed used in the trajectory prediction scenarios?",
+   "answerable": true,
+   "doc": "20170009832",
+   "latency_ms": 75063,
+   "hits": [
+    {
+     "doc": "20170009832",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      6,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170009832",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      16,
+      17
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The cross wind speed used in the trajectory prediction scenarios ranges from 0.7 to 9.2 meters per second [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8821,
+   "output_tokens": 105,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer correctly states the same key fact as the gold answer."
+   }
+  },
+  {
+   "id": "g-20180007770-11",
+   "question": "What is the maximum flight speed of the GL-10 vehicle?",
+   "answerable": true,
+   "doc": "20180007770",
+   "latency_ms": 80182,
+   "hits": [
+    {
+     "doc": "20190000886",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      3,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      12,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      13,
+      13
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The maximum flight speed of the GL-10 vehicle is not explicitly stated in the provided sources. However, typical cruise speeds range from 20-30 m/s [6].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 9084,
+   "output_tokens": 117,
+   "citation_valid": true,
+   "cites_gold": false,
+   "judge": {
+    "correct": false,
+    "reason": "The candidate answer states that the maximum flight speed is not explicitly stated, which contradicts the gold answer."
+   }
+  },
+  {
+   "id": "g-20190000886-7",
+   "question": "What is the name of the module used to estimate the acoustic signature of a single propeller?",
+   "answerable": true,
+   "doc": "20190000886",
+   "latency_ms": 74542,
+   "hits": [
+    {
+     "doc": "20190000886",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The module used to estimate the acoustic signature of a single propeller is the Propeller Analysis System (PAS) [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 7989,
+   "output_tokens": 112,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate correctly identifies the Propeller Analysis System as the module used to estimate the acoustic signature of a single propeller."
+   }
+  },
+  {
+   "id": "g-20200002566-15",
+   "question": "What is the electrical power required to operate the loudspeaker?",
+   "answerable": true,
+   "doc": "20200002566",
+   "latency_ms": 90460,
+   "hits": [
+    {
+     "doc": "20200002566",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20200002566",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": true
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.3333333333333333,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The electrical power required to operate the loudspeaker was approximately 10 mW [3].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 8,
+   "steps": 7,
+   "revised": false,
+   "n_sources": 6,
+   "input_tokens": 9903,
+   "output_tokens": 215,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer states the same key fact as the gold answer."
+   }
+  },
+  {
+   "id": "g-20220018657-3",
+   "question": "What is the name of the GCS software developed by NASA to support remote sUAS operations and conduct human factors research?",
+   "answerable": true,
+   "doc": "20220018657",
+   "latency_ms": 77932,
+   "hits": [
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      2
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20080047696",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160009120",
+     "pages": [
+      13,
+      14
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The name of the GCS software developed by NASA to support remote sUAS operations and conduct human factors research is MPATH (Measuring Performance for Autonomy Teaming with Humans) [1][6].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8119,
+   "output_tokens": 169,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate correctly identifies the name of the GCS software as MPATH."
+   }
+  },
+  {
+   "id": "g-20220018657-16",
+   "question": "What was the feedback regarding the prototype 3D display's usefulness for visualizing aircraft positions?",
+   "answerable": true,
+   "doc": "20220018657",
+   "latency_ms": 73516,
+   "hits": [
+    {
+     "doc": "20220018657",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      10,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170012497",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022552",
+     "pages": [
+      5,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20220018657",
+     "pages": [
+      12,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      27,
+      27
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      17,
+      19
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The GCSO reported that the prototype 3D display was very useful for visualizing relative positions and altitudes of aircraft [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8327,
+   "output_tokens": 146,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer states the same key fact as the gold answer about the prototype 3D display's usefulness."
+   }
+  },
+  {
+   "id": "g-19950014114-7",
+   "question": "What is the conversion efficiency of the ultrathin 16 V EML GaAs solar cell?",
+   "answerable": true,
+   "doc": "19950014114",
+   "latency_ms": 82646,
+   "hits": [
+    {
+     "doc": "19950014114",
+     "pages": [
+      9,
+      11
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      7,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      11,
+      12
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "19950014114",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The conversion efficiency of the ultrathin 16 V EML GaAs solar cell is 20.3% [2].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 9162,
+   "output_tokens": 150,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer states the same key fact as the gold answer."
+   }
+  },
+  {
+   "id": "g-20070009831-10",
+   "question": "What data rate was achieved using IEEE 802.11g bridge technology in preliminary tests?",
+   "answerable": true,
+   "doc": "20070009831",
+   "latency_ms": 75533,
+   "hits": [
+    {
+     "doc": "20070009831",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      10,
+      13
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070009831",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The preliminary tests using IEEE 802.11g bridge technology achieved effective data rates near 25 Mbps [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8738,
+   "output_tokens": 161,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer states the same key fact as the gold answer."
+   }
+  },
+  {
+   "id": "g-20070021748-7",
+   "question": "What was the maximum speed achieved during the sustained full-power run in the August 2006 flights?",
+   "answerable": true,
+   "doc": "20070021748",
+   "latency_ms": 91777,
+   "hits": [
+    {
+     "doc": "20070021748",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20060052412",
+     "pages": [
+      1,
+      5
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      7,
+      7
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20140010615",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20070021748",
+     "pages": [
+      2,
+      3
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      8,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20230007262",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The maximum speed achieved during the sustained full-power run in the August 2006 flights was 175 knots, slightly in excess of 200 mph [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 9693,
+   "output_tokens": 162,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer correctly states the maximum speed of 175 knots as the key fact."
+   }
+  },
+  {
+   "id": "g-20120016700-5",
+   "question": "What was the name of the second unit that enabled the transition into Phase-IV operations?",
+   "answerable": true,
+   "doc": "20120016700",
+   "latency_ms": 97862,
+   "hits": [
+    {
+     "doc": "20120016700",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      4,
+      5
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180003961",
+     "pages": [
+      6,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20120016700",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20200002561",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20190002633",
+     "pages": [
+      38,
+      38
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The second unit that enabled the transition into Phase-IV operations was the Bypass Switch [2].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8266,
+   "output_tokens": 109,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer correctly identifies the Bypass Switch as the second unit that enabled the transition into Phase-IV operations."
+   }
+  },
+  {
+   "id": "g-20160010139-8",
+   "question": "What was the altitude of the hexcopter during its \ufb02yover?",
+   "answerable": true,
+   "doc": "20160010139",
+   "latency_ms": 94715,
+   "hits": [
+    {
+     "doc": "20160010139",
+     "pages": [
+      9,
+      10
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      9
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20160010139",
+     "pages": [
+      4,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060047627",
+     "pages": [
+      41,
+      46
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.5,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The hexcopter's flyover altitude was approximately 5 m AGL [2], and another instance was at 22 m above the microphone [1].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8794,
+   "output_tokens": 123,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer includes the key fact that the hexcopter's flyover altitude was approximately 5 m AGL, matching the gold answer."
+   }
+  },
+  {
+   "id": "g-20170005466-5",
+   "question": "What was the name of the company that pioneered the use of the Globalstar satellite system to pass ADS-B data from aircraft to the ground?",
+   "answerable": true,
+   "doc": "20170005466",
+   "latency_ms": 100504,
+   "hits": [
+    {
+     "doc": "20170005466",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      5,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      8,
+      9
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      3,
+      4
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20170005466",
+     "pages": [
+      10,
+      11
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20060022136",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The company that pioneered the use of the Globalstar satellite system to pass ADS-B data from aircraft to the ground is ADS-B Technologies [2].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 4,
+   "steps": 4,
+   "revised": false,
+   "n_sources": 8,
+   "input_tokens": 8354,
+   "output_tokens": 132,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate answer correctly identifies ADS-B Technologies as the company that pioneered the use of the Globalstar satellite system for ADS-B data."
+   }
+  },
+  {
+   "id": "g-20180007770-10",
+   "question": "What are the tuned values of Kp and Ki in the acoustic controller?",
+   "answerable": true,
+   "doc": "20180007770",
+   "latency_ms": 120056,
+   "hits": [
+    {
+     "doc": "20180007770",
+     "pages": [
+      6,
+      6
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      6,
+      7
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      1,
+      1
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      7,
+      8
+     ],
+     "relevant": true
+    },
+    {
+     "doc": "20190000886",
+     "pages": [
+      1,
+      2
+     ],
+     "relevant": false
+    },
+    {
+     "doc": "20180007770",
+     "pages": [
+      9,
+      9
+     ],
+     "relevant": false
+    }
+   ],
+   "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 1.0,
+    "doc_hit@5": 1.0
+   },
+   "answer": "The tuned values of Kp and Ki in the acoustic controller are Kp = 3 m/s \u00b7 dB\u22121 and Ki = 1 m/s\u00b2 \u00b7 dB\u22121 [2].",
+   "refused": false,
+   "abstained": false,
+   "llm_calls": 8,
+   "steps": 7,
+   "revised": false,
+   "n_sources": 6,
+   "input_tokens": 10449,
+   "output_tokens": 266,
+   "citation_valid": true,
+   "cites_gold": true,
+   "judge": {
+    "correct": true,
+    "reason": "The candidate correctly states the same key facts as the gold answer."
+   }
+  }
+ ]
+}
