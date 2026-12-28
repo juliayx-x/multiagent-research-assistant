@@ -38,3 +38,4 @@ data/docs/*
 # os / editor
 .DS_Store
 .idea/
+.env
