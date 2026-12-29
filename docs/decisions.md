@@ -1,6 +1,6 @@
 # decisions
 
-Short log of choices and why. Revisit any of these if the evals say so.
+Short log of choices and why. 
 
 | area | choice | why |
 |---|---|---|
